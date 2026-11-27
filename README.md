@@ -128,6 +128,8 @@ All values live in `experiments/config.py`.
 - EP sorted heaviest-first without any loading rules; the same rules with height and base-area
   sorting (best of four orders); and a softer heavy-below rule where the upper item may be up to
   1.5x or 2x heavier (`weight_tolerance`).
+- Rule check of 3D Naive: share of its items that break support / heavy-below on the same
+  instances (`python -m experiments.naive_rules`, also run by `exp_c`).
 - Results: `results/summary.md`, section "Q&A follow-ups", and the website section
   https://jbr-313.github.io/A1-bin-packing/#followups
 

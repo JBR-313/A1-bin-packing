@@ -552,3 +552,15 @@ Heaviest-first + support 70% + heavy-below with tolerance 0 / 0.5 / 1.0, extra b
 | ep_weight_support_weight_tol100 | mixed | 25 | 78 | 90 | 15.4 | 48% |
 | ep_weight_support_weight_tol100 | uniform | 25 | 116 | 132 | 13.8 | 52% |
 | ep_weight_support_weight_tol100 | all | 100 | 320 | 370 | 15.6 | 47% |
+
+### F5. Does 3D Naive obey the loading rules?
+
+Naive runs without rules. Share of items in its packings that break support 70% or heavy-below, on the same instances, next to the bins EP needs while obeying both rules.
+
+| dist | instances | items | support_violation_share | heavy_below_violation_share | instances_with_violation | naive_bins (no rules) | ep_bins with rules (volume / heaviest-first) |
+|---|---|---|---|---|---|---|---|
+| flat | 25 | 4350 | 72.5% | 20.4% | 25 | 156 | 115 / 104 |
+| long | 25 | 4350 | 49.8% | 3.0% | 25 | 192 | 52 / 44 |
+| mixed | 25 | 4350 | 53.3% | 7.4% | 25 | 295 | 96 / 90 |
+| uniform | 25 | 4350 | 46.7% | 7.4% | 25 | 325 | 136 / 133 |
+| all | 100 | 17400 | 55.6% | 9.5% | 100 | 968 | 399 / 371 |

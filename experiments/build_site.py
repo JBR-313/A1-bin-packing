@@ -18,7 +18,7 @@ from experiments import config as cfg
 from experiments.common import CSV_DIR, ROOT
 from experiments.summary import (TOLERANCE, b_table, best_ruled_table, box_table, c_table,
                                  exact_agreement, ffd_ratio_table, gives_up_table,
-                                 loaded_box_table, multistart_table)
+                                 loaded_box_table, multistart_table, naive_rules_table)
 from packing.viz.animate3d import ANIM_HEIGHT
 from packing.viz.animate_boxes import box_anim_height
 from packing.viz.view3d import figure_height
@@ -404,7 +404,11 @@ orders and a larger one in none — it cannot, because it also tries that single
     wf = extra_bins(c, ("ep_weight",))
     br = best_ruled_table(c)
     tol = extra_bins(c, tuple(TOLERANCE))
-    if lb is not None and br is not None and not wf.empty and not tol.empty:
+    nr = naive_rules_table(c, MODE)
+    if lb is not None and br is not None and not wf.empty and not tol.empty and nr is not None:
+        nra = nr[nr.dist == "all"].iloc[0]
+        ep_rule_bins = [int(x) for x in nra["ep_bins with rules (volume / heaviest-first)"].split(" / ")]
+        fewer = 100 * (1 - max(ep_rule_bins) / nra["naive_bins (no rules)"])
         lbi = lb.set_index("method")
         pct_le = lambda m: lbi.loc[m, "share_void_le_50"]  # noqa: E731
         bra = br[br.dist == "all"].iloc[0]
@@ -460,8 +464,18 @@ shapes, the real gap to the optimum is smaller than these figures.</p>
 {table(tol[tol.dist == "all"], label_col="variant",
        rename={"variant": "rule", "increase_pct": "extra bins %",
                "share_needing_more_bins": "instances with more bins"})}
+<h3 id="followup-naive-rules">F5 · Does Naive obey the rules?</h3>
+<p>Naive is run without rules, so to compare fairly we checked its packings against them, on the
+same {int(nra["instances"])} instances: {nra["support_violation_share"]} of its
+{int(nra["items"]):,} items break the {cfg.C3_SUPPORT_RATIO:.0%} support rule and
+{nra["heavy_below_violation_share"]} break heavy-below; every instance has violations. Its layers are
+as tall as their tallest item, so items on shorter ones hang in the air. EP obeys both rules and
+still needs {ep_rule_bins[0]} or {ep_rule_bins[1]} bins (volume or heaviest-first order) against
+{int(nra["naive_bins (no rules)"])} for Naive: about {fewer:.0f}% fewer, so EP keeps its advantage
+under the loading rules.</p>
+{table(nr)}
 <p class="note">Code for these runs: <code>experiments/exp_c.py</code> (variants marked “Q&amp;A
-follow-ups”), <code>src/packing/threed/constraints.py</code> (tolerance) and
+follow-ups”), <code>experiments/naive_rules.py</code> (F5), <code>src/packing/threed/constraints.py</code> (tolerance) and
 <code>box_recommend.py</code> (rules passed to every attempt). Full tables per item shape:
 <a href="{REPO}/blob/main/results/summary.md#qa-follow-ups-added-after-the-presentation">summary.md</a>.</p>
 </section>""")

@@ -294,17 +294,43 @@ def section_c(df: pd.DataFrame, mode: str) -> list[str]:
                 "volume than that single rule. `_larger` must be 0 by construction (multi-start also "
                 "tries that rule in every box, so it stops at the same box or a smaller one); it is "
                 "kept as a check.", "", table(ms), ""]
-    out += followup_lines(df)
+    out += followup_lines(df, mode)
     return out
 
 
-def followup_lines(df: pd.DataFrame) -> list[str]:
+def naive_rules_table(df: pd.DataFrame, mode: str) -> pd.DataFrame | None:
+    """F5: rule violations in the 3D Naive packings (same instances as experiment C), next
+    to the bins EP needs while obeying both rules."""
+    p = CSV_DIR / f"exp_c_naive_rules_{mode}.csv"
+    if not p.exists():
+        return None
+    v = pd.read_csv(p)
+    c = df[(df.experiment == "C") & (df.status == "ok")]
+    bins = c[c.algorithm.isin(["ep_support_weight", "ep_weight_support_weight"])] \
+        .pivot_table(index=["dist", "n", "seed"], columns="algorithm", values="num_bins")
+    v = v.set_index(["dist", "n", "seed"]).join(bins)
+    rows = []
+    for dist, g in list(v.groupby(level="dist")) + [("all", v)]:
+        rows.append({
+            "dist": dist, "instances": len(g), "items": int(g["items"].sum()),
+            "support_violation_share": f"{g.support_violations.sum() / g['items'].sum():.1%}",
+            "heavy_below_violation_share": f"{g.weight_violations.sum() / g['items'].sum():.1%}",
+            "instances_with_violation": int(((g.support_violations + g.weight_violations) > 0).sum()),
+            "naive_bins (no rules)": int(g.bins.sum()),
+            "ep_bins with rules (volume / heaviest-first)":
+                f"{int(g.ep_support_weight.sum())} / {int(g.ep_weight_support_weight.sum())}",
+        })
+    return pd.DataFrame(rows)
+
+
+def followup_lines(df: pd.DataFrame, mode: str = "default") -> list[str]:
     out = []
     lb = loaded_box_table(df)
     wf = extra_bins(df, ("ep_weight",))
     br = best_ruled_table(df)
     tol = extra_bins(df, tuple(TOLERANCE))
-    if lb is None and wf.empty and br is None and tol.empty:
+    nr = naive_rules_table(df, mode)
+    if lb is None and wf.empty and br is None and tol.empty and nr is None:
         return out
     out += ["## Q&A follow-ups (added after the presentation)", "",
             "Questions from the live Q&A answered with new runs on the same instances. "
@@ -327,6 +353,11 @@ def followup_lines(df: pd.DataFrame) -> list[str]:
         out += ["### F4. Relaxed heavy-below (upper item may be up to 1.5x / 2x heavier)", "",
                 "Heaviest-first + support 70% + heavy-below with tolerance 0 / 0.5 / 1.0, extra "
                 "bins vs EP without rules.", "", table(tol), ""]
+    if nr is not None:
+        out += ["### F5. Does 3D Naive obey the loading rules?", "",
+                "Naive runs without rules. Share of items in its packings that break support 70% "
+                "or heavy-below, on the same instances, next to the bins EP needs while obeying "
+                "both rules.", "", table(nr), ""]
     return out
 
 

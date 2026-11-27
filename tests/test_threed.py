@@ -473,3 +473,13 @@ def test_box_recommend_with_loading_rules():
                             support_ratio=0.7, heavy_below=True)
         assert more.extra["box_volume"] <= ruled.extra["box_volume"]
         assert free.extra["tries"] >= 1
+
+
+def test_naive_rule_violation_count_hand_example():
+    from experiments.naive_rules import count_violations
+    box = (10, 10, 10)
+    # Naive: slab on the floor (layer height 5), small cube starts layer z=5, the next slab
+    # cannot share that layer and starts layer z=7 resting on the 2x2 cube only (4% support)
+    items = [(10, 10, 5, 1), (2, 2, 2, 1), (10, 10, 3, 1)]
+    c = count_violations(items, box, 0.7)
+    assert c == {"items": 3, "bins": 1, "support_violations": 1, "weight_violations": 0}

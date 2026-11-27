@@ -17,6 +17,7 @@ import time
 import pandas as pd
 
 from experiments import config as cfg
+from experiments import naive_rules
 from experiments.common import CSV_DIR, FIG_DIR, ROOT, parse_mode
 from packing.bench.runner import COLUMNS, AlgoSpec, Problem, sweep
 from packing.generators import gen_3d, gen_order
@@ -244,6 +245,7 @@ def main() -> None:
     write_views(mode, kept)
     write_animations(mode)
     write_box_animation(mode)
+    naive_rules.run(mode)  # Q&A follow-up: rule violations of 3D Naive, same instances
     print(f"done in {time.perf_counter() - t0:.1f}s")
 
 
