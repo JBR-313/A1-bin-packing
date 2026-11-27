@@ -58,7 +58,8 @@ class _Bin:
                    for q in self.placed)
 
     def find(self, item_id: int, item: Item3D, allow_rotation: bool,
-             support_ratio: float | None, heavy_below: bool, weights) -> Placement | None:
+             support_ratio: float | None, heavy_below: bool, weights,
+             weight_tolerance: float = 0.0) -> Placement | None:
         W, D, H = self.box
         ors = orientations(*item[:3], allow_rotation)
         for z, y, x in self.points:
@@ -73,9 +74,9 @@ class _Bin:
                     if support_ratio is not None and not cons.support_ok(cand, below, support_ratio):
                         continue
                     if heavy_below and not (
-                            cons.weight_ok(item[3], below, weights) and
+                            cons.weight_ok(item[3], below, weights, weight_tolerance) and
                             cons.weight_ok_above(item[3], cons.contacts_above(cand, self.placed),
-                                                 weights)):
+                                                 weights, weight_tolerance)):
                         continue
                 return cand
         return None
@@ -118,7 +119,8 @@ class _Bin:
 
 def pack(items: list[Item3D], box: Box, sort: str = "volume", allow_rotation: bool = True,
          support_ratio: float | None = None, heavy_below: bool = False,
-         max_bins: int | None = None, record_failure: bool = False) -> Result:
+         max_bins: int | None = None, record_failure: bool = False,
+         weight_tolerance: float = 0.0) -> Result:
     """Pack all items. With max_bins set, return status "infeasible" if more are needed.
 
     record_failure=True (only matters when infeasible): the result also carries the items
@@ -135,7 +137,8 @@ def pack(items: list[Item3D], box: Box, sort: str = "volume", allow_rotation: bo
         for b in bins:
             if b.free < vol:
                 continue
-            cand = b.find(i, items[i], allow_rotation, support_ratio, heavy_below, weights)
+            cand = b.find(i, items[i], allow_rotation, support_ratio, heavy_below, weights,
+                          weight_tolerance)
             if cand:
                 b.place(cand)
                 break
@@ -150,7 +153,8 @@ def pack(items: list[Item3D], box: Box, sort: str = "volume", allow_rotation: bo
             b = _Bin(len(bins), box)
             bins.append(b)
             # the floor point (0,0,0) always works in an empty bin (z = 0: no constraints)
-            b.place(b.find(i, items[i], allow_rotation, support_ratio, heavy_below, weights))
+            b.place(b.find(i, items[i], allow_rotation, support_ratio, heavy_below, weights,
+                           weight_tolerance))
     placements = sorted((p for b in bins for p in b.placed), key=lambda p: p.item_id)
     return Result([[p.item_id for p in b.placed] for b in bins], placements=placements, order=order,
                   extra={"sort": sort, "rotation": allow_rotation,

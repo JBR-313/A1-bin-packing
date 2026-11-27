@@ -1,6 +1,6 @@
 # Results summary (auto-generated — do not edit by hand)
 
-Generated 2026-11-14 by `python -m experiments.summary`.
+Generated 2026-11-27 by `python -m experiments.summary`.
 
 ## Experiment A — exact vs greedy (`default` mode)
 
@@ -105,206 +105,306 @@ Container (100, 100, 100), item sides (5, 50), median over reps. `fill_rate` = i
 
 | dist | algorithm | n | status | bins | L | bins_over_L | fill_rate | runtime_s |
 |---|---|---|---|---|---|---|---|---|
-| uniform | naive | 20 | ok | 2 | 1 | 2 | 0.199 | 0.000032 |
-| uniform | naive | 50 | ok | 4 | 1 | 4 | 0.218 | 0.000073 |
-| uniform | naive | 100 | ok | 8 | 3 | 2.667 | 0.261 | 0.00014 |
-| uniform | naive | 200 | ok | 14 | 5 | 3.2 | 0.279 | 0.000282 |
-| uniform | naive | 500 | ok | 37 | 11 | 3.364 | 0.288 | 0.000717 |
-| uniform | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.333 | 0.001723 |
-| uniform | ep_volume_norot | 50 | ok | 2 | 1 | 2 | 0.437 | 0.010126 |
-| uniform | ep_volume_norot | 100 | ok | 3 | 3 | 1 | 0.696 | 0.018869 |
-| uniform | ep_volume_norot | 200 | ok | 6 | 5 | 1.25 | 0.712 | 0.055566 |
-| uniform | ep_volume_norot | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.215707 |
-| uniform | ep_volume | 20 | ok | 1 | 1 | 1 | 0.333 | 0.001938 |
-| uniform | ep_volume | 50 | ok | 2 | 1 | 2 | 0.495 | 0.015249 |
-| uniform | ep_volume | 100 | ok | 3 | 3 | 1 | 0.696 | 0.039741 |
-| uniform | ep_volume | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.142158 |
-| uniform | ep_volume | 500 | ok | 12 | 11 | 1.091 | 0.883 | 0.865522 |
-| uniform | ep_height | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002025 |
-| uniform | ep_height | 50 | ok | 2 | 1 | 2 | 0.437 | 0.016976 |
-| uniform | ep_height | 100 | ok | 3 | 3 | 1 | 0.696 | 0.047513 |
-| uniform | ep_height | 200 | ok | 5 | 5 | 1.25 | 0.755 | 0.150685 |
-| uniform | ep_height | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.740056 |
-| uniform | ep_area | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002288 |
-| uniform | ep_area | 50 | ok | 2 | 1 | 2 | 0.495 | 0.016577 |
-| uniform | ep_area | 100 | ok | 3 | 3 | 1 | 0.696 | 0.042032 |
-| uniform | ep_area | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.121409 |
-| uniform | ep_area | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.693058 |
-| uniform | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002131 |
-| uniform | ep_support_50 | 50 | ok | 2 | 1 | 2 | 0.495 | 0.014376 |
-| uniform | ep_support_50 | 100 | ok | 3 | 3 | 1 | 0.696 | 0.0408 |
-| uniform | ep_support_50 | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.14472 |
-| uniform | ep_support_50 | 500 | ok | 13 | 11 | 1.182 | 0.835 | 0.918584 |
-| uniform | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002056 |
-| uniform | ep_support_90 | 50 | ok | 2 | 1 | 2 | 0.437 | 0.013717 |
-| uniform | ep_support_90 | 100 | ok | 3 | 3 | 1 | 0.683 | 0.042633 |
-| uniform | ep_support_90 | 200 | ok | 6 | 5 | 1.25 | 0.712 | 0.151218 |
-| uniform | ep_support_90 | 500 | ok | 13 | 11 | 1.182 | 0.815 | 0.959205 |
-| uniform | ep_support | 20 | ok | 1 | 1 | 1 | 0.333 | 0.001998 |
-| uniform | ep_support | 50 | ok | 2 | 1 | 2 | 0.437 | 0.014597 |
-| uniform | ep_support | 100 | ok | 3 | 3 | 1 | 0.696 | 0.040992 |
-| uniform | ep_support | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.145114 |
-| uniform | ep_support | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.932525 |
-| uniform | ep_support_weight | 20 | ok | 1 | 1 | 1 | 0.326 | 0.00271 |
-| uniform | ep_support_weight | 50 | ok | 2 | 1 | 2 | 0.396 | 0.016946 |
-| uniform | ep_support_weight | 100 | ok | 4 | 3 | 1.333 | 0.554 | 0.052621 |
-| uniform | ep_support_weight | 200 | ok | 6 | 5 | 1.4 | 0.69 | 0.188129 |
-| uniform | ep_support_weight | 500 | ok | 14 | 11 | 1.273 | 0.774 | 1.062111 |
-| uniform | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.326 | 0.001831 |
-| uniform | ep_weight_support_weight | 50 | ok | 2 | 1 | 2 | 0.437 | 0.018128 |
-| uniform | ep_weight_support_weight | 100 | ok | 3 | 3 | 1.333 | 0.603 | 0.059208 |
-| uniform | ep_weight_support_weight | 200 | ok | 6 | 5 | 1.4 | 0.69 | 0.180106 |
-| uniform | ep_weight_support_weight | 500 | ok | 14 | 11 | 1.273 | 0.763 | 0.947973 |
-| flat | naive | 20 | ok | 1 | 1 | 1 | 0.288 | 0.000029 |
-| flat | naive | 50 | ok | 2 | 1 | 2 | 0.334 | 0.00007 |
-| flat | naive | 100 | ok | 4 | 2 | 2 | 0.362 | 0.000135 |
-| flat | naive | 200 | ok | 7 | 3 | 2.333 | 0.401 | 0.000274 |
-| flat | naive | 500 | ok | 17 | 8 | 2.125 | 0.418 | 0.000678 |
-| flat | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.288 | 0.001814 |
-| flat | ep_volume_norot | 50 | ok | 2 | 1 | 2 | 0.34 | 0.014089 |
-| flat | ep_volume_norot | 100 | ok | 3 | 2 | 1.5 | 0.482 | 0.040716 |
-| flat | ep_volume_norot | 200 | ok | 4 | 3 | 1.333 | 0.693 | 0.116616 |
-| flat | ep_volume_norot | 500 | ok | 10 | 8 | 1.25 | 0.709 | 0.556574 |
-| flat | ep_volume | 20 | ok | 1 | 1 | 1 | 0.288 | 0.001781 |
-| flat | ep_volume | 50 | ok | 1 | 1 | 1 | 0.668 | 0.024817 |
-| flat | ep_volume | 100 | ok | 2 | 2 | 1 | 0.724 | 0.079287 |
-| flat | ep_volume | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.284147 |
-| flat | ep_volume | 500 | ok | 9 | 8 | 1.125 | 0.788 | 1.817735 |
-| flat | ep_height | 20 | ok | 1 | 1 | 1 | 0.288 | 0.001902 |
-| flat | ep_height | 50 | ok | 1 | 1 | 1 | 0.663 | 0.019212 |
-| flat | ep_height | 100 | ok | 2 | 2 | 1 | 0.724 | 0.063563 |
-| flat | ep_height | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.24502 |
-| flat | ep_height | 500 | ok | 9 | 8 | 1.125 | 0.788 | 1.266396 |
-| flat | ep_area | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002284 |
-| flat | ep_area | 50 | ok | 1 | 1 | 1 | 0.668 | 0.023193 |
-| flat | ep_area | 100 | ok | 2 | 2 | 1 | 0.724 | 0.084949 |
-| flat | ep_area | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.327269 |
-| flat | ep_area | 500 | ok | 9 | 8 | 1.25 | 0.763 | 1.824319 |
-| flat | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.288 | 0.001784 |
-| flat | ep_support_50 | 50 | ok | 1 | 1 | 1 | 0.668 | 0.023774 |
-| flat | ep_support_50 | 100 | ok | 2 | 2 | 1 | 0.712 | 0.088994 |
-| flat | ep_support_50 | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.307989 |
-| flat | ep_support_50 | 500 | ok | 10 | 8 | 1.25 | 0.726 | 1.879755 |
-| flat | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.288 | 0.001954 |
-| flat | ep_support_90 | 50 | ok | 1 | 1 | 1 | 0.668 | 0.023573 |
-| flat | ep_support_90 | 100 | ok | 3 | 2 | 1.5 | 0.484 | 0.087773 |
-| flat | ep_support_90 | 200 | ok | 4 | 3 | 1.333 | 0.697 | 0.320181 |
-| flat | ep_support_90 | 500 | ok | 10 | 8 | 1.25 | 0.724 | 1.910354 |
-| flat | ep_support | 20 | ok | 1 | 1 | 1 | 0.288 | 0.001977 |
-| flat | ep_support | 50 | ok | 1 | 1 | 1 | 0.663 | 0.026559 |
-| flat | ep_support | 100 | ok | 2 | 2 | 1 | 0.704 | 0.085454 |
-| flat | ep_support | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.319207 |
-| flat | ep_support | 500 | ok | 10 | 8 | 1.25 | 0.711 | 1.947132 |
-| flat | ep_support_weight | 20 | ok | 2 | 1 | 2 | 0.152 | 0.002436 |
-| flat | ep_support_weight | 50 | ok | 2 | 1 | 2 | 0.298 | 0.020176 |
-| flat | ep_support_weight | 100 | ok | 3 | 2 | 1.5 | 0.475 | 0.081583 |
-| flat | ep_support_weight | 200 | ok | 5 | 3 | 1.667 | 0.562 | 0.318339 |
-| flat | ep_support_weight | 500 | ok | 11 | 8 | 1.375 | 0.658 | 2.015756 |
-| flat | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002069 |
-| flat | ep_weight_support_weight | 50 | ok | 2 | 1 | 2 | 0.334 | 0.018822 |
-| flat | ep_weight_support_weight | 100 | ok | 3 | 2 | 1.5 | 0.482 | 0.079708 |
-| flat | ep_weight_support_weight | 200 | ok | 5 | 3 | 1.667 | 0.564 | 0.356679 |
-| flat | ep_weight_support_weight | 500 | ok | 10 | 8 | 1.25 | 0.711 | 1.900883 |
-| long | naive | 20 | ok | 2 | 1 | 2 | 0.047 | 0.00003 |
-| long | naive | 50 | ok | 2 | 1 | 2 | 0.105 | 0.000068 |
-| long | naive | 100 | ok | 4 | 1 | 4 | 0.097 | 0.000134 |
-| long | naive | 200 | ok | 9 | 1 | 9 | 0.099 | 0.000264 |
-| long | naive | 500 | ok | 21 | 3 | 7 | 0.102 | 0.000677 |
-| long | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001631 |
-| long | ep_volume_norot | 50 | ok | 1 | 1 | 1 | 0.21 | 0.012492 |
-| long | ep_volume_norot | 100 | ok | 1 | 1 | 1 | 0.433 | 0.08011 |
-| long | ep_volume_norot | 200 | ok | 2 | 1 | 2 | 0.444 | 0.328483 |
-| long | ep_volume_norot | 500 | ok | 4 | 3 | 1.333 | 0.563 | 1.673133 |
-| long | ep_volume | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001746 |
-| long | ep_volume | 50 | ok | 1 | 1 | 1 | 0.21 | 0.015204 |
-| long | ep_volume | 100 | ok | 1 | 1 | 1 | 0.433 | 0.09725 |
-| long | ep_volume | 200 | ok | 2 | 1 | 2 | 0.444 | 0.686247 |
-| long | ep_volume | 500 | ok | 3 | 3 | 1 | 0.719 | 4.451109 |
-| long | ep_height | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001856 |
-| long | ep_height | 50 | ok | 1 | 1 | 1 | 0.21 | 0.015989 |
-| long | ep_height | 100 | ok | 1 | 1 | 1 | 0.433 | 0.107555 |
-| long | ep_height | 200 | ok | 2 | 1 | 2 | 0.444 | 0.946622 |
-| long | ep_height | 500 | ok | 3 | 3 | 1 | 0.719 | 5.495228 |
-| long | ep_area | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001723 |
-| long | ep_area | 50 | ok | 1 | 1 | 1 | 0.21 | 0.014477 |
-| long | ep_area | 100 | ok | 1 | 1 | 1 | 0.433 | 0.099322 |
-| long | ep_area | 200 | ok | 2 | 1 | 2 | 0.444 | 0.758224 |
-| long | ep_area | 500 | ok | 3 | 3 | 1 | 0.719 | 5.019556 |
-| long | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001769 |
-| long | ep_support_50 | 50 | ok | 1 | 1 | 1 | 0.21 | 0.015767 |
-| long | ep_support_50 | 100 | ok | 1 | 1 | 1 | 0.433 | 0.109322 |
-| long | ep_support_50 | 200 | ok | 2 | 1 | 2 | 0.444 | 0.732467 |
-| long | ep_support_50 | 500 | ok | 3 | 3 | 1 | 0.681 | 4.766496 |
-| long | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001732 |
-| long | ep_support_90 | 50 | ok | 1 | 1 | 1 | 0.21 | 0.016357 |
-| long | ep_support_90 | 100 | ok | 1 | 1 | 1 | 0.433 | 0.106528 |
-| long | ep_support_90 | 200 | ok | 2 | 1 | 2 | 0.444 | 0.728196 |
-| long | ep_support_90 | 500 | ok | 4 | 3 | 1.333 | 0.563 | 5.409359 |
-| long | ep_support | 20 | ok | 1 | 1 | 1 | 0.092 | 0.00174 |
-| long | ep_support | 50 | ok | 1 | 1 | 1 | 0.21 | 0.015511 |
-| long | ep_support | 100 | ok | 1 | 1 | 1 | 0.433 | 0.112206 |
-| long | ep_support | 200 | ok | 2 | 1 | 2 | 0.444 | 0.687756 |
-| long | ep_support | 500 | ok | 3 | 3 | 1 | 0.681 | 5.134905 |
-| long | ep_support_weight | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001817 |
-| long | ep_support_weight | 50 | ok | 1 | 1 | 1 | 0.207 | 0.017351 |
-| long | ep_support_weight | 100 | ok | 2 | 1 | 2 | 0.217 | 0.15334 |
-| long | ep_support_weight | 200 | ok | 2 | 1 | 2 | 0.44 | 0.665514 |
-| long | ep_support_weight | 500 | ok | 4 | 3 | 1.333 | 0.539 | 5.000764 |
-| long | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001944 |
-| long | ep_weight_support_weight | 50 | ok | 1 | 1 | 1 | 0.21 | 0.015763 |
-| long | ep_weight_support_weight | 100 | ok | 1 | 1 | 1 | 0.433 | 0.105278 |
-| long | ep_weight_support_weight | 200 | ok | 2 | 1 | 2 | 0.444 | 0.695139 |
-| long | ep_weight_support_weight | 500 | ok | 4 | 3 | 1.333 | 0.563 | 5.219556 |
-| mixed | naive | 20 | ok | 2 | 1 | 2 | 0.151 | 0.000032 |
-| mixed | naive | 50 | ok | 3 | 1 | 3 | 0.179 | 0.000071 |
-| mixed | naive | 100 | ok | 7 | 2 | 3.5 | 0.183 | 0.000138 |
-| mixed | naive | 200 | ok | 14 | 3 | 4.667 | 0.198 | 0.000273 |
-| mixed | naive | 500 | ok | 34 | 7 | 4.857 | 0.198 | 0.0007 |
-| mixed | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.301 | 0.0016 |
-| mixed | ep_volume_norot | 50 | ok | 1 | 1 | 1 | 0.525 | 0.013285 |
-| mixed | ep_volume_norot | 100 | ok | 2 | 2 | 1 | 0.639 | 0.030327 |
-| mixed | ep_volume_norot | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.083878 |
-| mixed | ep_volume_norot | 500 | ok | 8 | 7 | 1.143 | 0.78 | 0.370907 |
-| mixed | ep_volume | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002034 |
-| mixed | ep_volume | 50 | ok | 1 | 1 | 1 | 0.599 | 0.019247 |
-| mixed | ep_volume | 100 | ok | 2 | 2 | 1 | 0.639 | 0.05537 |
-| mixed | ep_volume | 200 | ok | 4 | 3 | 1.333 | 0.744 | 0.244142 |
-| mixed | ep_volume | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.376514 |
-| mixed | ep_height | 20 | ok | 1 | 1 | 1 | 0.301 | 0.001971 |
-| mixed | ep_height | 50 | ok | 1 | 1 | 1 | 0.599 | 0.018901 |
-| mixed | ep_height | 100 | ok | 2 | 2 | 1 | 0.639 | 0.073491 |
-| mixed | ep_height | 200 | ok | 4 | 3 | 1.333 | 0.699 | 0.236109 |
-| mixed | ep_height | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.135644 |
-| mixed | ep_area | 20 | ok | 1 | 1 | 1 | 0.301 | 0.001959 |
-| mixed | ep_area | 50 | ok | 1 | 1 | 1 | 0.599 | 0.020754 |
-| mixed | ep_area | 100 | ok | 2 | 2 | 1 | 0.639 | 0.068074 |
-| mixed | ep_area | 200 | ok | 4 | 3 | 1.333 | 0.699 | 0.228342 |
-| mixed | ep_area | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.279417 |
-| mixed | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002075 |
-| mixed | ep_support_50 | 50 | ok | 1 | 1 | 1 | 0.599 | 0.017909 |
-| mixed | ep_support_50 | 100 | ok | 2 | 2 | 1 | 0.639 | 0.058386 |
-| mixed | ep_support_50 | 200 | ok | 4 | 3 | 1.333 | 0.699 | 0.236024 |
-| mixed | ep_support_50 | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.485995 |
-| mixed | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.301 | 0.001939 |
-| mixed | ep_support_90 | 50 | ok | 1 | 1 | 1 | 0.544 | 0.018615 |
-| mixed | ep_support_90 | 100 | ok | 2 | 2 | 1 | 0.639 | 0.057023 |
-| mixed | ep_support_90 | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.24445 |
-| mixed | ep_support_90 | 500 | ok | 8 | 7 | 1.143 | 0.8 | 1.488484 |
-| mixed | ep_support | 20 | ok | 1 | 1 | 1 | 0.301 | 0.001963 |
-| mixed | ep_support | 50 | ok | 1 | 1 | 1 | 0.599 | 0.018342 |
-| mixed | ep_support | 100 | ok | 2 | 2 | 1 | 0.639 | 0.058984 |
-| mixed | ep_support | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.248638 |
-| mixed | ep_support | 500 | ok | 8 | 7 | 1.143 | 0.8 | 1.49561 |
-| mixed | ep_support_weight | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002647 |
-| mixed | ep_support_weight | 50 | ok | 2 | 1 | 2 | 0.3 | 0.019013 |
-| mixed | ep_support_weight | 100 | ok | 3 | 2 | 1.5 | 0.431 | 0.072871 |
-| mixed | ep_support_weight | 200 | ok | 4 | 3 | 1.333 | 0.607 | 0.254206 |
-| mixed | ep_support_weight | 500 | ok | 9 | 7 | 1.286 | 0.747 | 1.590097 |
-| mixed | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.255 | 0.001935 |
-| mixed | ep_weight_support_weight | 50 | ok | 2 | 1 | 2 | 0.342 | 0.018185 |
-| mixed | ep_weight_support_weight | 100 | ok | 2 | 2 | 1 | 0.518 | 0.093387 |
-| mixed | ep_weight_support_weight | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.29172 |
-| mixed | ep_weight_support_weight | 500 | ok | 9 | 7 | 1.286 | 0.764 | 1.629644 |
+| uniform | naive | 20 | ok | 2 | 1 | 2 | 0.199 | 0.000048 |
+| uniform | naive | 50 | ok | 4 | 1 | 4 | 0.218 | 0.000108 |
+| uniform | naive | 100 | ok | 8 | 3 | 2.667 | 0.261 | 0.000289 |
+| uniform | naive | 200 | ok | 14 | 5 | 3.2 | 0.279 | 0.000421 |
+| uniform | naive | 500 | ok | 37 | 11 | 3.364 | 0.288 | 0.001134 |
+| uniform | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002371 |
+| uniform | ep_volume_norot | 50 | ok | 2 | 1 | 2 | 0.437 | 0.014226 |
+| uniform | ep_volume_norot | 100 | ok | 3 | 3 | 1 | 0.696 | 0.028746 |
+| uniform | ep_volume_norot | 200 | ok | 6 | 5 | 1.25 | 0.712 | 0.066985 |
+| uniform | ep_volume_norot | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.246002 |
+| uniform | ep_volume | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002336 |
+| uniform | ep_volume | 50 | ok | 2 | 1 | 2 | 0.495 | 0.016895 |
+| uniform | ep_volume | 100 | ok | 3 | 3 | 1 | 0.696 | 0.048841 |
+| uniform | ep_volume | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.162434 |
+| uniform | ep_volume | 500 | ok | 12 | 11 | 1.091 | 0.883 | 1.006645 |
+| uniform | ep_height | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002382 |
+| uniform | ep_height | 50 | ok | 2 | 1 | 2 | 0.437 | 0.018825 |
+| uniform | ep_height | 100 | ok | 3 | 3 | 1 | 0.696 | 0.056709 |
+| uniform | ep_height | 200 | ok | 5 | 5 | 1.25 | 0.755 | 0.174067 |
+| uniform | ep_height | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.90555 |
+| uniform | ep_area | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002689 |
+| uniform | ep_area | 50 | ok | 2 | 1 | 2 | 0.495 | 0.019337 |
+| uniform | ep_area | 100 | ok | 3 | 3 | 1 | 0.696 | 0.050438 |
+| uniform | ep_area | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.158162 |
+| uniform | ep_area | 500 | ok | 13 | 11 | 1.182 | 0.822 | 0.810379 |
+| uniform | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002668 |
+| uniform | ep_support_50 | 50 | ok | 2 | 1 | 2 | 0.495 | 0.016109 |
+| uniform | ep_support_50 | 100 | ok | 3 | 3 | 1 | 0.696 | 0.048053 |
+| uniform | ep_support_50 | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.1787 |
+| uniform | ep_support_50 | 500 | ok | 13 | 11 | 1.182 | 0.835 | 1.219471 |
+| uniform | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002605 |
+| uniform | ep_support_90 | 50 | ok | 2 | 1 | 2 | 0.437 | 0.017967 |
+| uniform | ep_support_90 | 100 | ok | 3 | 3 | 1 | 0.683 | 0.050207 |
+| uniform | ep_support_90 | 200 | ok | 6 | 5 | 1.25 | 0.712 | 0.190598 |
+| uniform | ep_support_90 | 500 | ok | 13 | 11 | 1.182 | 0.815 | 1.163869 |
+| uniform | ep_support | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002441 |
+| uniform | ep_support | 50 | ok | 2 | 1 | 2 | 0.437 | 0.02066 |
+| uniform | ep_support | 100 | ok | 3 | 3 | 1 | 0.696 | 0.053446 |
+| uniform | ep_support | 200 | ok | 5 | 5 | 1.2 | 0.828 | 0.218646 |
+| uniform | ep_support | 500 | ok | 13 | 11 | 1.182 | 0.822 | 1.156784 |
+| uniform | ep_support_weight | 20 | ok | 1 | 1 | 1 | 0.326 | 0.003311 |
+| uniform | ep_support_weight | 50 | ok | 2 | 1 | 2 | 0.396 | 0.019599 |
+| uniform | ep_support_weight | 100 | ok | 4 | 3 | 1.333 | 0.554 | 0.061813 |
+| uniform | ep_support_weight | 200 | ok | 6 | 5 | 1.4 | 0.69 | 0.225693 |
+| uniform | ep_support_weight | 500 | ok | 14 | 11 | 1.273 | 0.774 | 1.231739 |
+| uniform | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.326 | 0.002271 |
+| uniform | ep_weight_support_weight | 50 | ok | 2 | 1 | 2 | 0.437 | 0.023896 |
+| uniform | ep_weight_support_weight | 100 | ok | 3 | 3 | 1.333 | 0.603 | 0.067959 |
+| uniform | ep_weight_support_weight | 200 | ok | 6 | 5 | 1.4 | 0.69 | 0.218175 |
+| uniform | ep_weight_support_weight | 500 | ok | 14 | 11 | 1.273 | 0.763 | 1.151126 |
+| uniform | ep_weight | 20 | ok | 1 | 1 | 1 | 0.333 | 0.002052 |
+| uniform | ep_weight | 50 | ok | 2 | 1 | 2 | 0.437 | 0.020467 |
+| uniform | ep_weight | 100 | ok | 3 | 3 | 1 | 0.683 | 0.066931 |
+| uniform | ep_weight | 200 | ok | 6 | 5 | 1.25 | 0.712 | 0.235211 |
+| uniform | ep_weight | 500 | ok | 13 | 11 | 1.182 | 0.822 | 1.18814 |
+| uniform | ep_support_weight_height | 20 | ok | 2 | 1 | 2 | 0.199 | 0.002954 |
+| uniform | ep_support_weight_height | 50 | ok | 3 | 1 | 2 | 0.383 | 0.021545 |
+| uniform | ep_support_weight_height | 100 | ok | 4 | 3 | 1.333 | 0.522 | 0.074203 |
+| uniform | ep_support_weight_height | 200 | ok | 7 | 5 | 1.5 | 0.623 | 0.23086 |
+| uniform | ep_support_weight_height | 500 | ok | 14 | 11 | 1.273 | 0.763 | 1.149668 |
+| uniform | ep_support_weight_area | 20 | ok | 2 | 1 | 2 | 0.199 | 0.002835 |
+| uniform | ep_support_weight_area | 50 | ok | 2 | 1 | 2 | 0.396 | 0.020524 |
+| uniform | ep_support_weight_area | 100 | ok | 4 | 3 | 1.333 | 0.522 | 0.061262 |
+| uniform | ep_support_weight_area | 200 | ok | 6 | 5 | 1.4 | 0.69 | 0.188406 |
+| uniform | ep_support_weight_area | 500 | ok | 14 | 11 | 1.273 | 0.76 | 1.006446 |
+| uniform | ep_weight_support_weight_tol50 | 20 | ok | 1 | 1 | 1 | 0.326 | 0.002202 |
+| uniform | ep_weight_support_weight_tol50 | 50 | ok | 2 | 1 | 2 | 0.437 | 0.021505 |
+| uniform | ep_weight_support_weight_tol50 | 100 | ok | 3 | 3 | 1.333 | 0.603 | 0.067798 |
+| uniform | ep_weight_support_weight_tol50 | 200 | ok | 6 | 5 | 1.25 | 0.704 | 0.207828 |
+| uniform | ep_weight_support_weight_tol50 | 500 | ok | 14 | 11 | 1.273 | 0.763 | 1.093118 |
+| uniform | ep_weight_support_weight_tol100 | 20 | ok | 1 | 1 | 1 | 0.326 | 0.00207 |
+| uniform | ep_weight_support_weight_tol100 | 50 | ok | 2 | 1 | 2 | 0.437 | 0.020833 |
+| uniform | ep_weight_support_weight_tol100 | 100 | ok | 3 | 3 | 1.333 | 0.603 | 0.066795 |
+| uniform | ep_weight_support_weight_tol100 | 200 | ok | 6 | 5 | 1.25 | 0.704 | 0.212832 |
+| uniform | ep_weight_support_weight_tol100 | 500 | ok | 14 | 11 | 1.273 | 0.763 | 1.067565 |
+| flat | naive | 20 | ok | 1 | 1 | 1 | 0.288 | 0.000036 |
+| flat | naive | 50 | ok | 2 | 1 | 2 | 0.334 | 0.000085 |
+| flat | naive | 100 | ok | 4 | 2 | 2 | 0.362 | 0.00016 |
+| flat | naive | 200 | ok | 7 | 3 | 2.333 | 0.401 | 0.000314 |
+| flat | naive | 500 | ok | 17 | 8 | 2.125 | 0.418 | 0.000773 |
+| flat | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002154 |
+| flat | ep_volume_norot | 50 | ok | 2 | 1 | 2 | 0.34 | 0.016249 |
+| flat | ep_volume_norot | 100 | ok | 3 | 2 | 1.5 | 0.482 | 0.04691 |
+| flat | ep_volume_norot | 200 | ok | 4 | 3 | 1.333 | 0.693 | 0.13604 |
+| flat | ep_volume_norot | 500 | ok | 10 | 8 | 1.25 | 0.709 | 0.643725 |
+| flat | ep_volume | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002259 |
+| flat | ep_volume | 50 | ok | 1 | 1 | 1 | 0.668 | 0.029266 |
+| flat | ep_volume | 100 | ok | 2 | 2 | 1 | 0.724 | 0.095837 |
+| flat | ep_volume | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.339868 |
+| flat | ep_volume | 500 | ok | 9 | 8 | 1.125 | 0.788 | 2.128562 |
+| flat | ep_height | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002289 |
+| flat | ep_height | 50 | ok | 1 | 1 | 1 | 0.663 | 0.026139 |
+| flat | ep_height | 100 | ok | 2 | 2 | 1 | 0.724 | 0.072956 |
+| flat | ep_height | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.302487 |
+| flat | ep_height | 500 | ok | 9 | 8 | 1.125 | 0.788 | 1.45064 |
+| flat | ep_area | 20 | ok | 1 | 1 | 1 | 0.288 | 0.003362 |
+| flat | ep_area | 50 | ok | 1 | 1 | 1 | 0.668 | 0.029223 |
+| flat | ep_area | 100 | ok | 2 | 2 | 1 | 0.724 | 0.101392 |
+| flat | ep_area | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.396298 |
+| flat | ep_area | 500 | ok | 9 | 8 | 1.25 | 0.763 | 2.180568 |
+| flat | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002117 |
+| flat | ep_support_50 | 50 | ok | 1 | 1 | 1 | 0.668 | 0.026713 |
+| flat | ep_support_50 | 100 | ok | 2 | 2 | 1 | 0.712 | 0.105525 |
+| flat | ep_support_50 | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.361426 |
+| flat | ep_support_50 | 500 | ok | 10 | 8 | 1.25 | 0.726 | 2.216663 |
+| flat | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002127 |
+| flat | ep_support_90 | 50 | ok | 1 | 1 | 1 | 0.668 | 0.027594 |
+| flat | ep_support_90 | 100 | ok | 3 | 2 | 1.5 | 0.484 | 0.10131 |
+| flat | ep_support_90 | 200 | ok | 4 | 3 | 1.333 | 0.697 | 0.378407 |
+| flat | ep_support_90 | 500 | ok | 10 | 8 | 1.25 | 0.724 | 2.216537 |
+| flat | ep_support | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002149 |
+| flat | ep_support | 50 | ok | 1 | 1 | 1 | 0.663 | 0.030801 |
+| flat | ep_support | 100 | ok | 2 | 2 | 1 | 0.704 | 0.097444 |
+| flat | ep_support | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.370607 |
+| flat | ep_support | 500 | ok | 10 | 8 | 1.25 | 0.711 | 2.27425 |
+| flat | ep_support_weight | 20 | ok | 2 | 1 | 2 | 0.152 | 0.002845 |
+| flat | ep_support_weight | 50 | ok | 2 | 1 | 2 | 0.298 | 0.023707 |
+| flat | ep_support_weight | 100 | ok | 3 | 2 | 1.5 | 0.475 | 0.09554 |
+| flat | ep_support_weight | 200 | ok | 5 | 3 | 1.667 | 0.562 | 0.379209 |
+| flat | ep_support_weight | 500 | ok | 11 | 8 | 1.375 | 0.658 | 2.340622 |
+| flat | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002652 |
+| flat | ep_weight_support_weight | 50 | ok | 2 | 1 | 2 | 0.334 | 0.022901 |
+| flat | ep_weight_support_weight | 100 | ok | 3 | 2 | 1.5 | 0.482 | 0.107268 |
+| flat | ep_weight_support_weight | 200 | ok | 5 | 3 | 1.667 | 0.564 | 0.456095 |
+| flat | ep_weight_support_weight | 500 | ok | 10 | 8 | 1.25 | 0.711 | 2.340609 |
+| flat | ep_weight | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002716 |
+| flat | ep_weight | 50 | ok | 1 | 1 | 1 | 0.596 | 0.027296 |
+| flat | ep_weight | 100 | ok | 3 | 2 | 1.5 | 0.499 | 0.101463 |
+| flat | ep_weight | 200 | ok | 4 | 3 | 1.333 | 0.702 | 0.406352 |
+| flat | ep_weight | 500 | ok | 10 | 8 | 1.25 | 0.724 | 2.30098 |
+| flat | ep_support_weight_height | 20 | ok | 1 | 1 | 1 | 0.234 | 0.003315 |
+| flat | ep_support_weight_height | 50 | ok | 2 | 1 | 2 | 0.334 | 0.025946 |
+| flat | ep_support_weight_height | 100 | ok | 3 | 2 | 1.5 | 0.475 | 0.083228 |
+| flat | ep_support_weight_height | 200 | ok | 5 | 3 | 1.667 | 0.562 | 0.314659 |
+| flat | ep_support_weight_height | 500 | ok | 10 | 8 | 1.25 | 0.709 | 2.029004 |
+| flat | ep_support_weight_area | 20 | ok | 2 | 1 | 2 | 0.144 | 0.003734 |
+| flat | ep_support_weight_area | 50 | ok | 3 | 1 | 3 | 0.227 | 0.028025 |
+| flat | ep_support_weight_area | 100 | ok | 3 | 2 | 1.5 | 0.469 | 0.110024 |
+| flat | ep_support_weight_area | 200 | ok | 5 | 3 | 1.667 | 0.557 | 0.466693 |
+| flat | ep_support_weight_area | 500 | ok | 11 | 8 | 1.375 | 0.658 | 2.348121 |
+| flat | ep_weight_support_weight_tol50 | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002511 |
+| flat | ep_weight_support_weight_tol50 | 50 | ok | 2 | 1 | 2 | 0.334 | 0.021757 |
+| flat | ep_weight_support_weight_tol50 | 100 | ok | 3 | 2 | 1.5 | 0.482 | 0.108431 |
+| flat | ep_weight_support_weight_tol50 | 200 | ok | 5 | 3 | 1.667 | 0.564 | 0.409433 |
+| flat | ep_weight_support_weight_tol50 | 500 | ok | 10 | 8 | 1.25 | 0.711 | 2.195853 |
+| flat | ep_weight_support_weight_tol100 | 20 | ok | 1 | 1 | 1 | 0.288 | 0.002424 |
+| flat | ep_weight_support_weight_tol100 | 50 | ok | 2 | 1 | 2 | 0.334 | 0.022071 |
+| flat | ep_weight_support_weight_tol100 | 100 | ok | 3 | 2 | 1.5 | 0.482 | 0.089585 |
+| flat | ep_weight_support_weight_tol100 | 200 | ok | 5 | 3 | 1.667 | 0.564 | 0.401208 |
+| flat | ep_weight_support_weight_tol100 | 500 | ok | 10 | 8 | 1.25 | 0.711 | 2.158611 |
+| long | naive | 20 | ok | 2 | 1 | 2 | 0.047 | 0.000036 |
+| long | naive | 50 | ok | 2 | 1 | 2 | 0.105 | 0.000089 |
+| long | naive | 100 | ok | 4 | 1 | 4 | 0.097 | 0.000156 |
+| long | naive | 200 | ok | 9 | 1 | 9 | 0.099 | 0.000308 |
+| long | naive | 500 | ok | 21 | 3 | 7 | 0.102 | 0.000788 |
+| long | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001707 |
+| long | ep_volume_norot | 50 | ok | 1 | 1 | 1 | 0.21 | 0.014196 |
+| long | ep_volume_norot | 100 | ok | 1 | 1 | 1 | 0.433 | 0.09154 |
+| long | ep_volume_norot | 200 | ok | 2 | 1 | 2 | 0.444 | 0.375453 |
+| long | ep_volume_norot | 500 | ok | 4 | 3 | 1.333 | 0.563 | 1.97948 |
+| long | ep_volume | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002045 |
+| long | ep_volume | 50 | ok | 1 | 1 | 1 | 0.21 | 0.018054 |
+| long | ep_volume | 100 | ok | 1 | 1 | 1 | 0.433 | 0.118072 |
+| long | ep_volume | 200 | ok | 2 | 1 | 2 | 0.444 | 0.788183 |
+| long | ep_volume | 500 | ok | 3 | 3 | 1 | 0.719 | 5.137665 |
+| long | ep_height | 20 | ok | 1 | 1 | 1 | 0.092 | 0.00208 |
+| long | ep_height | 50 | ok | 1 | 1 | 1 | 0.21 | 0.018281 |
+| long | ep_height | 100 | ok | 1 | 1 | 1 | 0.433 | 0.126751 |
+| long | ep_height | 200 | ok | 2 | 1 | 2 | 0.444 | 1.137314 |
+| long | ep_height | 500 | ok | 3 | 3 | 1 | 0.719 | 6.528815 |
+| long | ep_area | 20 | ok | 1 | 1 | 1 | 0.092 | 0.001975 |
+| long | ep_area | 50 | ok | 1 | 1 | 1 | 0.21 | 0.017025 |
+| long | ep_area | 100 | ok | 1 | 1 | 1 | 0.433 | 0.121646 |
+| long | ep_area | 200 | ok | 2 | 1 | 2 | 0.444 | 0.875677 |
+| long | ep_area | 500 | ok | 3 | 3 | 1 | 0.719 | 6.066489 |
+| long | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002091 |
+| long | ep_support_50 | 50 | ok | 1 | 1 | 1 | 0.21 | 0.018551 |
+| long | ep_support_50 | 100 | ok | 1 | 1 | 1 | 0.433 | 0.12776 |
+| long | ep_support_50 | 200 | ok | 2 | 1 | 2 | 0.444 | 0.864724 |
+| long | ep_support_50 | 500 | ok | 3 | 3 | 1 | 0.681 | 5.735266 |
+| long | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002031 |
+| long | ep_support_90 | 50 | ok | 1 | 1 | 1 | 0.21 | 0.018473 |
+| long | ep_support_90 | 100 | ok | 1 | 1 | 1 | 0.433 | 0.136074 |
+| long | ep_support_90 | 200 | ok | 2 | 1 | 2 | 0.444 | 0.87761 |
+| long | ep_support_90 | 500 | ok | 4 | 3 | 1.333 | 0.563 | 6.526876 |
+| long | ep_support | 20 | ok | 1 | 1 | 1 | 0.092 | 0.00231 |
+| long | ep_support | 50 | ok | 1 | 1 | 1 | 0.21 | 0.019731 |
+| long | ep_support | 100 | ok | 1 | 1 | 1 | 0.433 | 0.130672 |
+| long | ep_support | 200 | ok | 2 | 1 | 2 | 0.444 | 0.819846 |
+| long | ep_support | 500 | ok | 3 | 3 | 1 | 0.681 | 6.08187 |
+| long | ep_support_weight | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002029 |
+| long | ep_support_weight | 50 | ok | 1 | 1 | 1 | 0.207 | 0.020314 |
+| long | ep_support_weight | 100 | ok | 2 | 1 | 2 | 0.217 | 0.188513 |
+| long | ep_support_weight | 200 | ok | 2 | 1 | 2 | 0.44 | 0.824457 |
+| long | ep_support_weight | 500 | ok | 4 | 3 | 1.333 | 0.539 | 6.016442 |
+| long | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002259 |
+| long | ep_weight_support_weight | 50 | ok | 1 | 1 | 1 | 0.21 | 0.017709 |
+| long | ep_weight_support_weight | 100 | ok | 1 | 1 | 1 | 0.433 | 0.117562 |
+| long | ep_weight_support_weight | 200 | ok | 2 | 1 | 2 | 0.444 | 0.802132 |
+| long | ep_weight_support_weight | 500 | ok | 4 | 3 | 1.333 | 0.563 | 6.184741 |
+| long | ep_weight | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002186 |
+| long | ep_weight | 50 | ok | 1 | 1 | 1 | 0.21 | 0.017439 |
+| long | ep_weight | 100 | ok | 1 | 1 | 1 | 0.433 | 0.10814 |
+| long | ep_weight | 200 | ok | 2 | 1 | 2 | 0.444 | 0.924044 |
+| long | ep_weight | 500 | ok | 3 | 3 | 1 | 0.719 | 5.974492 |
+| long | ep_support_weight_height | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002306 |
+| long | ep_support_weight_height | 50 | ok | 2 | 1 | 2 | 0.106 | 0.023471 |
+| long | ep_support_weight_height | 100 | ok | 2 | 1 | 2 | 0.217 | 0.174029 |
+| long | ep_support_weight_height | 200 | ok | 2 | 1 | 2 | 0.44 | 0.952681 |
+| long | ep_support_weight_height | 500 | ok | 4 | 3 | 1.333 | 0.539 | 7.125269 |
+| long | ep_support_weight_area | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002029 |
+| long | ep_support_weight_area | 50 | ok | 2 | 1 | 2 | 0.111 | 0.019782 |
+| long | ep_support_weight_area | 100 | ok | 2 | 1 | 2 | 0.217 | 0.17925 |
+| long | ep_support_weight_area | 200 | ok | 3 | 1 | 3 | 0.308 | 0.850366 |
+| long | ep_support_weight_area | 500 | ok | 4 | 3 | 1.333 | 0.539 | 5.999128 |
+| long | ep_weight_support_weight_tol50 | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002245 |
+| long | ep_weight_support_weight_tol50 | 50 | ok | 1 | 1 | 1 | 0.21 | 0.017724 |
+| long | ep_weight_support_weight_tol50 | 100 | ok | 1 | 1 | 1 | 0.433 | 0.120089 |
+| long | ep_weight_support_weight_tol50 | 200 | ok | 2 | 1 | 2 | 0.444 | 0.839459 |
+| long | ep_weight_support_weight_tol50 | 500 | ok | 4 | 3 | 1.333 | 0.563 | 7.027765 |
+| long | ep_weight_support_weight_tol100 | 20 | ok | 1 | 1 | 1 | 0.092 | 0.002252 |
+| long | ep_weight_support_weight_tol100 | 50 | ok | 1 | 1 | 1 | 0.21 | 0.018289 |
+| long | ep_weight_support_weight_tol100 | 100 | ok | 1 | 1 | 1 | 0.433 | 0.115174 |
+| long | ep_weight_support_weight_tol100 | 200 | ok | 2 | 1 | 2 | 0.444 | 0.783069 |
+| long | ep_weight_support_weight_tol100 | 500 | ok | 4 | 3 | 1.333 | 0.563 | 5.925206 |
+| mixed | naive | 20 | ok | 2 | 1 | 2 | 0.151 | 0.000034 |
+| mixed | naive | 50 | ok | 3 | 1 | 3 | 0.179 | 0.000079 |
+| mixed | naive | 100 | ok | 7 | 2 | 3.5 | 0.183 | 0.000153 |
+| mixed | naive | 200 | ok | 14 | 3 | 4.667 | 0.198 | 0.000316 |
+| mixed | naive | 500 | ok | 34 | 7 | 4.857 | 0.198 | 0.000795 |
+| mixed | ep_volume_norot | 20 | ok | 1 | 1 | 1 | 0.301 | 0.001831 |
+| mixed | ep_volume_norot | 50 | ok | 1 | 1 | 1 | 0.525 | 0.015421 |
+| mixed | ep_volume_norot | 100 | ok | 2 | 2 | 1 | 0.639 | 0.043683 |
+| mixed | ep_volume_norot | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.094715 |
+| mixed | ep_volume_norot | 500 | ok | 8 | 7 | 1.143 | 0.78 | 0.433372 |
+| mixed | ep_volume | 20 | ok | 1 | 1 | 1 | 0.301 | 0.003122 |
+| mixed | ep_volume | 50 | ok | 1 | 1 | 1 | 0.599 | 0.023082 |
+| mixed | ep_volume | 100 | ok | 2 | 2 | 1 | 0.639 | 0.06166 |
+| mixed | ep_volume | 200 | ok | 4 | 3 | 1.333 | 0.744 | 0.288786 |
+| mixed | ep_volume | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.60583 |
+| mixed | ep_height | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002397 |
+| mixed | ep_height | 50 | ok | 1 | 1 | 1 | 0.599 | 0.027458 |
+| mixed | ep_height | 100 | ok | 2 | 2 | 1 | 0.639 | 0.10366 |
+| mixed | ep_height | 200 | ok | 4 | 3 | 1.333 | 0.699 | 0.324925 |
+| mixed | ep_height | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.348903 |
+| mixed | ep_area | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002614 |
+| mixed | ep_area | 50 | ok | 1 | 1 | 1 | 0.599 | 0.026465 |
+| mixed | ep_area | 100 | ok | 2 | 2 | 1 | 0.639 | 0.098364 |
+| mixed | ep_area | 200 | ok | 4 | 3 | 1.333 | 0.699 | 0.277249 |
+| mixed | ep_area | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.507302 |
+| mixed | ep_support_50 | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002128 |
+| mixed | ep_support_50 | 50 | ok | 1 | 1 | 1 | 0.599 | 0.020678 |
+| mixed | ep_support_50 | 100 | ok | 2 | 2 | 1 | 0.639 | 0.069393 |
+| mixed | ep_support_50 | 200 | ok | 4 | 3 | 1.333 | 0.699 | 0.282581 |
+| mixed | ep_support_50 | 500 | ok | 8 | 7 | 1.143 | 0.809 | 1.758835 |
+| mixed | ep_support_90 | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002537 |
+| mixed | ep_support_90 | 50 | ok | 1 | 1 | 1 | 0.544 | 0.021344 |
+| mixed | ep_support_90 | 100 | ok | 2 | 2 | 1 | 0.639 | 0.064506 |
+| mixed | ep_support_90 | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.2817 |
+| mixed | ep_support_90 | 500 | ok | 8 | 7 | 1.143 | 0.8 | 1.693374 |
+| mixed | ep_support | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002304 |
+| mixed | ep_support | 50 | ok | 1 | 1 | 1 | 0.599 | 0.02073 |
+| mixed | ep_support | 100 | ok | 2 | 2 | 1 | 0.639 | 0.06792 |
+| mixed | ep_support | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.286844 |
+| mixed | ep_support | 500 | ok | 8 | 7 | 1.143 | 0.8 | 1.744093 |
+| mixed | ep_support_weight | 20 | ok | 1 | 1 | 1 | 0.301 | 0.003235 |
+| mixed | ep_support_weight | 50 | ok | 2 | 1 | 2 | 0.3 | 0.022395 |
+| mixed | ep_support_weight | 100 | ok | 3 | 2 | 1.5 | 0.431 | 0.087355 |
+| mixed | ep_support_weight | 200 | ok | 4 | 3 | 1.333 | 0.607 | 0.302542 |
+| mixed | ep_support_weight | 500 | ok | 9 | 7 | 1.286 | 0.747 | 1.805564 |
+| mixed | ep_weight_support_weight | 20 | ok | 1 | 1 | 1 | 0.255 | 0.002297 |
+| mixed | ep_weight_support_weight | 50 | ok | 2 | 1 | 2 | 0.342 | 0.020943 |
+| mixed | ep_weight_support_weight | 100 | ok | 2 | 2 | 1 | 0.518 | 0.10454 |
+| mixed | ep_weight_support_weight | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.326495 |
+| mixed | ep_weight_support_weight | 500 | ok | 9 | 7 | 1.286 | 0.764 | 1.819056 |
+| mixed | ep_weight | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002287 |
+| mixed | ep_weight | 50 | ok | 1 | 1 | 1 | 0.525 | 0.018935 |
+| mixed | ep_weight | 100 | ok | 2 | 2 | 1 | 0.639 | 0.102188 |
+| mixed | ep_weight | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.343392 |
+| mixed | ep_weight | 500 | ok | 8 | 7 | 1.143 | 0.78 | 1.857034 |
+| mixed | ep_support_weight_height | 20 | ok | 1 | 1 | 1 | 0.301 | 0.002704 |
+| mixed | ep_support_weight_height | 50 | ok | 2 | 1 | 2 | 0.3 | 0.020486 |
+| mixed | ep_support_weight_height | 100 | ok | 3 | 2 | 1.5 | 0.431 | 0.088883 |
+| mixed | ep_support_weight_height | 200 | ok | 5 | 3 | 1.667 | 0.543 | 0.333768 |
+| mixed | ep_support_weight_height | 500 | ok | 10 | 7 | 1.429 | 0.673 | 1.86979 |
+| mixed | ep_support_weight_area | 20 | ok | 2 | 1 | 2 | 0.216 | 0.002581 |
+| mixed | ep_support_weight_area | 50 | ok | 2 | 1 | 2 | 0.3 | 0.021968 |
+| mixed | ep_support_weight_area | 100 | ok | 3 | 2 | 1.5 | 0.396 | 0.099236 |
+| mixed | ep_support_weight_area | 200 | ok | 5 | 3 | 1.667 | 0.559 | 0.348175 |
+| mixed | ep_support_weight_area | 500 | ok | 9 | 7 | 1.286 | 0.711 | 1.743986 |
+| mixed | ep_weight_support_weight_tol50 | 20 | ok | 1 | 1 | 1 | 0.255 | 0.00244 |
+| mixed | ep_weight_support_weight_tol50 | 50 | ok | 2 | 1 | 2 | 0.342 | 0.020455 |
+| mixed | ep_weight_support_weight_tol50 | 100 | ok | 2 | 2 | 1 | 0.518 | 0.107239 |
+| mixed | ep_weight_support_weight_tol50 | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.336056 |
+| mixed | ep_weight_support_weight_tol50 | 500 | ok | 9 | 7 | 1.286 | 0.764 | 1.798402 |
+| mixed | ep_weight_support_weight_tol100 | 20 | ok | 1 | 1 | 1 | 0.255 | 0.002136 |
+| mixed | ep_weight_support_weight_tol100 | 50 | ok | 2 | 1 | 2 | 0.342 | 0.020879 |
+| mixed | ep_weight_support_weight_tol100 | 100 | ok | 2 | 2 | 1 | 0.518 | 0.103287 |
+| mixed | ep_weight_support_weight_tol100 | 200 | ok | 4 | 3 | 1.333 | 0.679 | 0.324425 |
+| mixed | ep_weight_support_weight_tol100 | 500 | ok | 9 | 7 | 1.286 | 0.764 | 1.797755 |
 
 ### Cost of loading constraints
 
@@ -376,8 +476,8 @@ Extra bins vs EP with rotation (sort by volume). `ep_volume_norot` = same EP wit
 
 | algorithm | orders | void_median | void_mean | share_void_le_50 | share_split | runtime_ms_median | tries_mean |
 |---|---|---|---|---|---|---|---|
-| box_recommend | 200 | 0.47 | 0.466 | 55.0% | 0.0% | 0.497 | 2.24 |
-| box_naive | 200 | 0.867 | 0.843 | 0.5% | 27.5% | 0.072 | 2.84 |
+| box_recommend | 200 | 0.47 | 0.466 | 55.0% | 0.0% | 0.559 | 2.24 |
+| box_naive | 200 | 0.867 | 0.843 | 0.5% | 27.5% | 0.085 | 2.84 |
 
 Not comparable with CJ Logistics' published figures (different items and catalog).
 
@@ -391,3 +491,64 @@ Same orders. The recommendation tries every sort rule in a box before moving to 
 | box_recommend_volume | volume | 0.516 | 48.5% | 1.45 | 14 | 0 |
 | box_recommend_height | height | 0.555 | 35.5% | 1.58 | 41 | 0 |
 | box_recommend_area | area | 0.541 | 40.5% | 1.54 | 31 | 0 |
+
+## Q&A follow-ups (added after the presentation)
+
+Questions from the live Q&A answered with new runs on the same instances. Earlier numbers are unchanged.
+
+### F1. Box recommendation with the loading rules on (Q: slide 18 ignored them)
+
+Same 200 orders. Every chosen packing is checked for support and heavy-below violations (none).
+
+| method | loading rules | void_median | share_void_le_50 | share_split | tries_mean | runtime_ms_median |
+|---|---|---|---|---|---|---|
+| box_recommend | none (as presented) | 0.47 | 55.0% | 0.0% | 2.24 | 0.559 |
+| box_recommend_support | support 70% | 0.53 | 44.5% | 0.0% | 2.61 | 0.633 |
+| box_recommend_support_weight | support 70% + heavy-below | 0.612 | 15.5% | 0.0% | 3.89 | 0.923 |
+| box_recommend_support_weight_wf | support + heavy-below, + heaviest-first start | 0.593 | 20.5% | 0.0% | 4.63 | 1.051 |
+
+### F2. Heaviest-first alone, without loading rules
+
+Extra bins of EP sorted by weight vs EP sorted by volume, no rules.
+
+| variant | dist | instances | bins_ep_volume | bins_variant | increase_pct | share_needing_more_bins |
+|---|---|---|---|---|---|---|
+| ep_weight | flat | 25 | 86 | 94 | 9.3 | 32% |
+| ep_weight | long | 25 | 40 | 40 | 0 | 0% |
+| ep_weight | mixed | 25 | 78 | 84 | 7.7 | 24% |
+| ep_weight | uniform | 25 | 116 | 124 | 6.9 | 32% |
+| ep_weight | all | 100 | 320 | 342 | 6.9 | 22% |
+
+### F3. Can the remaining cost be reduced? Best of four sort orders under the rules
+
+Per instance, the fewest bins among the four sort orders (volume, height, base area, weight) under support 70% + heavy-below. L = volume lower bound; the true 3D optimum is unknown at these sizes, so the gap to L is an upper bound on the gap to the optimum.
+
+| dist | instances | L | EP no rules | heaviest-first + rules | best of 4 orders + rules | heaviest-first vs EP % | best of 4 vs EP % | best of 4 vs L % | EP no rules vs L % |
+|---|---|---|---|---|---|---|---|---|---|
+| flat | 25 | 74 | 86 | 104 | 104 | 20.9 | 20.9 | 40.5 | 16.2 |
+| long | 25 | 35 | 40 | 44 | 44 | 10 | 10 | 25.7 | 14.3 |
+| mixed | 25 | 70 | 78 | 90 | 89 | 15.4 | 14.1 | 27.1 | 11.4 |
+| uniform | 25 | 103 | 116 | 133 | 131 | 14.7 | 12.9 | 27.2 | 12.6 |
+| all | 100 | 282 | 320 | 371 | 368 | 15.9 | 15 | 30.5 | 13.5 |
+
+### F4. Relaxed heavy-below (upper item may be up to 1.5x / 2x heavier)
+
+Heaviest-first + support 70% + heavy-below with tolerance 0 / 0.5 / 1.0, extra bins vs EP without rules.
+
+| variant | dist | instances | bins_ep_volume | bins_variant | increase_pct | share_needing_more_bins |
+|---|---|---|---|---|---|---|
+| ep_weight_support_weight | flat | 25 | 86 | 104 | 20.9 | 72% |
+| ep_weight_support_weight | long | 25 | 40 | 44 | 10 | 16% |
+| ep_weight_support_weight | mixed | 25 | 78 | 90 | 15.4 | 48% |
+| ep_weight_support_weight | uniform | 25 | 116 | 133 | 14.7 | 56% |
+| ep_weight_support_weight | all | 100 | 320 | 371 | 15.9 | 48% |
+| ep_weight_support_weight_tol50 | flat | 25 | 86 | 104 | 20.9 | 72% |
+| ep_weight_support_weight_tol50 | long | 25 | 40 | 44 | 10 | 16% |
+| ep_weight_support_weight_tol50 | mixed | 25 | 78 | 90 | 15.4 | 48% |
+| ep_weight_support_weight_tol50 | uniform | 25 | 116 | 132 | 13.8 | 52% |
+| ep_weight_support_weight_tol50 | all | 100 | 320 | 370 | 15.6 | 47% |
+| ep_weight_support_weight_tol100 | flat | 25 | 86 | 104 | 20.9 | 72% |
+| ep_weight_support_weight_tol100 | long | 25 | 40 | 44 | 10 | 16% |
+| ep_weight_support_weight_tol100 | mixed | 25 | 78 | 90 | 15.4 | 48% |
+| ep_weight_support_weight_tol100 | uniform | 25 | 116 | 132 | 13.8 | 52% |
+| ep_weight_support_weight_tol100 | all | 100 | 320 | 370 | 15.6 | 47% |

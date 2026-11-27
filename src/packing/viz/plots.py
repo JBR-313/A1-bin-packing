@@ -35,6 +35,14 @@ STYLE = {  # algorithm -> (label, color, marker)
     "box_recommend_volume": ("Recommendation, volume rule only", "#1f77b4", "s"),
     "box_recommend_height": ("Recommendation, height rule only", "#17becf", "^"),
     "box_recommend_area": ("Recommendation, base-area rule only", "#9467bd", "D"),
+    "ep_weight": ("EP, heaviest first, no rules", "#bcbd22", "*"),
+    "ep_support_weight_height": ("EP height-sorted + support + heavy-below", "#8c564b", "^"),
+    "ep_support_weight_area": ("EP area-sorted + support + heavy-below", "#8c564b", "D"),
+    "ep_weight_support_weight_tol50": ("Heaviest first + rules, upper ≤ 1.5× lower", "#2ca02c", "s"),
+    "ep_weight_support_weight_tol100": ("Heaviest first + rules, upper ≤ 2× lower", "#2ca02c", "o"),
+    "box_recommend_support": ("Recommendation + support 70%", "#ff7f0e", "v"),
+    "box_recommend_support_weight": ("Recommendation + support + heavy-below", "#8c564b", "P"),
+    "box_recommend_support_weight_wf": ("… + heaviest-first start", "#2ca02c", "*"),
 }
 
 

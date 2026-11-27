@@ -431,3 +431,45 @@ def test_multistart_never_picks_a_bigger_box():
         multi = br.recommend(items, CATALOG).extra["box_volume"]
         for rule in ("volume", "height", "area"):
             assert multi <= br.recommend(items, CATALOG, rules=(rule,)).extra["box_volume"]
+
+
+# ---------------------------------------------------------------- Q&A follow-ups
+def test_weight_tolerance_hand_example():
+    # light slab (weight 6) arrives first and takes the floor; heavy slab (weight 9) on top
+    box = (10, 10, 10)
+    items = [(10, 10, 4, 6), (10, 10, 2, 9)]
+    kw = dict(sort="arrival", allow_rotation=False, support_ratio=0.7, heavy_below=True)
+    assert ep.pack(items, box, **kw).num_bins == 2                          # 9 > 6: not allowed
+    assert ep.pack(items, box, weight_tolerance=0.4, **kw).num_bins == 2    # 9 > 6 * 1.4
+    r = ep.pack(items, box, weight_tolerance=0.5, **kw)                     # 9 <= 6 * 1.5
+    assert r.num_bins == 1
+    assert weight_violations(items, r.placements) != []                    # breaks the strict rule
+    assert weight_violations(items, r.placements, tolerance=0.5) == []     # obeys the relaxed one
+
+
+@pytest.mark.parametrize("tol", [0.5, 1.0])
+def test_weight_tolerance_valid_random(tol):
+    for dist in DISTS_3D:
+        items = gen_3d(120, dist, 0)
+        r = ep.pack(items, BOX, sort="weight", support_ratio=0.7, heavy_below=True,
+                    weight_tolerance=tol)
+        validate_3d(items, BOX, r.placements)
+        assert support_violations(r.placements, 0.7) == []
+        assert weight_violations(items, r.placements, tolerance=tol) == []
+        assert r.num_bins >= lower_bound_3d(items, BOX)
+
+
+def test_box_recommend_with_loading_rules():
+    from packing.threed.constraints import support_violations, weight_violations
+    for items in _orders(40):
+        free = br.recommend(items, CATALOG)
+        ruled = br.recommend(items, CATALOG, support_ratio=0.7, heavy_below=True)
+        box = CATALOG[ruled.extra["box"]]
+        validate_3d(items, box, ruled.placements)
+        assert support_violations(ruled.placements, 0.7) == []
+        assert weight_violations(items, ruled.placements) == []
+        # same rules, plus the heaviest-first order as a 4th start: never a bigger box
+        more = br.recommend(items, CATALOG, rules=("volume", "height", "area", "weight"),
+                            support_ratio=0.7, heavy_below=True)
+        assert more.extra["box_volume"] <= ruled.extra["box_volume"]
+        assert free.extra["tries"] >= 1

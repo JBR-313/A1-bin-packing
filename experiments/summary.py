@@ -186,6 +186,66 @@ def multistart_table(df: pd.DataFrame) -> pd.DataFrame | None:
     return pd.DataFrame(rows)
 
 
+LOADED_BOX = ["box_recommend", "box_recommend_support", "box_recommend_support_weight",
+              "box_recommend_support_weight_wf"]
+RULED_SORTS = ["ep_support_weight", "ep_support_weight_height", "ep_support_weight_area",
+               "ep_weight_support_weight"]
+TOLERANCE = ["ep_weight_support_weight", "ep_weight_support_weight_tol50",
+             "ep_weight_support_weight_tol100"]
+
+
+def loaded_box_table(df: pd.DataFrame) -> pd.DataFrame | None:
+    """Q2: box recommendation with the loading rules switched on (same 200 orders)."""
+    b = df[(df.experiment == "C-box") & df.algorithm.isin(LOADED_BOX)].copy()
+    if b.algorithm.nunique() < 2:
+        return None
+    b["void"] = 1 - b.fill_rate
+    b["tries"] = b.extra_json.map(lambda e: json.loads(e)["tries"])
+    label = {"box_recommend": "none (as presented)", "box_recommend_support": "support 70%",
+             "box_recommend_support_weight": "support 70% + heavy-below",
+             "box_recommend_support_weight_wf": "support + heavy-below, + heaviest-first start"}
+    rows = []
+    for alg in LOADED_BOX:
+        g = b[b.algorithm == alg]
+        if g.empty:
+            continue
+        rows.append({"method": alg, "loading rules": label[alg],
+                     "void_median": round(g.void.median(), 3),
+                     "share_void_le_50": f"{(g.void <= cfg.VOID_LIMIT).mean():.1%}",
+                     "share_split": f"{(g.num_bins > 1).mean():.1%}",
+                     "tries_mean": round(g.tries.mean(), 2),
+                     "runtime_ms_median": round(g.runtime_s.median() * 1000, 3)})
+    return pd.DataFrame(rows)
+
+
+def best_ruled_table(df: pd.DataFrame) -> pd.DataFrame | None:
+    """Q3: best of the four sort orders under support + heavy-below, per instance, compared
+    with heaviest-first alone, plain EP, and the volume lower bound L."""
+    c = df[(df.experiment == "C") & (df.status == "ok")]
+    key = ["dist", "n", "seed"]
+    have = [a for a in RULED_SORTS + ["ep_volume"] if a in set(c.algorithm)]
+    if len(have) < len(RULED_SORTS) + 1:
+        return None
+    w = c[c.algorithm.isin(have)].pivot_table(index=key, columns="algorithm", values="num_bins")
+    lb = c[c.algorithm == "ep_volume"].set_index(key).lower_bound
+    w = w.dropna().join(lb)
+    w["best_of_4"] = w[RULED_SORTS].min(axis=1)
+    rows = []
+    for dist, g in list(w.groupby(level="dist")) + [("all", w)]:
+        base = g.ep_volume.sum()
+        rows.append({
+            "dist": dist, "instances": len(g), "L": int(g.lower_bound.sum()),
+            "EP no rules": int(base),
+            "heaviest-first + rules": int(g.ep_weight_support_weight.sum()),
+            "best of 4 orders + rules": int(g.best_of_4.sum()),
+            "heaviest-first vs EP %": round(100 * (g.ep_weight_support_weight.sum() / base - 1), 1),
+            "best of 4 vs EP %": round(100 * (g.best_of_4.sum() / base - 1), 1),
+            "best of 4 vs L %": round(100 * (g.best_of_4.sum() / g.lower_bound.sum() - 1), 1),
+            "EP no rules vs L %": round(100 * (base / g.lower_bound.sum() - 1), 1),
+        })
+    return pd.DataFrame(rows)
+
+
 def section_c(df: pd.DataFrame, mode: str) -> list[str]:
     out = [f"## Experiment C — 3D packing and loading (`{mode}` mode)", ""]
     g = c_table(df)
@@ -234,6 +294,39 @@ def section_c(df: pd.DataFrame, mode: str) -> list[str]:
                 "volume than that single rule. `_larger` must be 0 by construction (multi-start also "
                 "tries that rule in every box, so it stops at the same box or a smaller one); it is "
                 "kept as a check.", "", table(ms), ""]
+    out += followup_lines(df)
+    return out
+
+
+def followup_lines(df: pd.DataFrame) -> list[str]:
+    out = []
+    lb = loaded_box_table(df)
+    wf = extra_bins(df, ("ep_weight",))
+    br = best_ruled_table(df)
+    tol = extra_bins(df, tuple(TOLERANCE))
+    if lb is None and wf.empty and br is None and tol.empty:
+        return out
+    out += ["## Q&A follow-ups (added after the presentation)", "",
+            "Questions from the live Q&A answered with new runs on the same instances. "
+            "Earlier numbers are unchanged.", ""]
+    if lb is not None:
+        out += ["### F1. Box recommendation with the loading rules on (Q: slide 18 ignored them)", "",
+                "Same 200 orders. Every chosen packing is checked for support and heavy-below "
+                "violations (none).", "", table(lb), ""]
+    if not wf.empty:
+        out += ["### F2. Heaviest-first alone, without loading rules", "",
+                "Extra bins of EP sorted by weight vs EP sorted by volume, no rules.", "",
+                table(wf), ""]
+    if br is not None:
+        out += ["### F3. Can the remaining cost be reduced? Best of four sort orders under the rules", "",
+                "Per instance, the fewest bins among the four sort orders (volume, height, base "
+                "area, weight) under support 70% + heavy-below. L = volume lower bound; the true "
+                "3D optimum is unknown at these sizes, so the gap to L is an upper bound on the "
+                "gap to the optimum.", "", table(br), ""]
+    if not tol.empty:
+        out += ["### F4. Relaxed heavy-below (upper item may be up to 1.5x / 2x heavier)", "",
+                "Heaviest-first + support 70% + heavy-below with tolerance 0 / 0.5 / 1.0, extra "
+                "bins vs EP without rules.", "", table(tol), ""]
     return out
 
 

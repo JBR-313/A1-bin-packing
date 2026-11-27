@@ -9,6 +9,11 @@ heavy-below:
     An item may only rest directly on items whose weight is >= its own weight.
     Only direct contact is checked (items whose top face is at the item's z and whose
     footprint overlaps it), not everything further below.
+
+    tolerance t (default 0) relaxes it: an item may rest on items down to weight/(1+t),
+    i.e. the upper item may be up to (1+t) times heavier than the one below it. This is
+    a simple step toward real load-bearing limits, where a sturdy box can carry more
+    than its own weight (Q&A follow-up).
 """
 from __future__ import annotations
 
@@ -45,14 +50,16 @@ def support_ok(cand: Placement, contacts: list[tuple[Placement, int]], ratio: fl
     return sum(a for _, a in contacts) >= ratio * cand.w * cand.d
 
 
-def weight_ok(weight: int, contacts: list[tuple[Placement, int]], weights) -> bool:
-    """Every item below must be at least as heavy as `weight`."""
-    return all(weights[q.item_id] >= weight for q, _ in contacts)
+def weight_ok(weight: int, contacts: list[tuple[Placement, int]], weights,
+              tolerance: float = 0.0) -> bool:
+    """Every item below must weigh at least weight / (1 + tolerance)."""
+    return all(weights[q.item_id] * (1 + tolerance) >= weight for q, _ in contacts)
 
 
-def weight_ok_above(weight: int, above: list[tuple[Placement, int]], weights) -> bool:
-    """Every item resting on top must be at most as heavy as `weight`."""
-    return all(weights[q.item_id] <= weight for q, _ in above)
+def weight_ok_above(weight: int, above: list[tuple[Placement, int]], weights,
+                    tolerance: float = 0.0) -> bool:
+    """Every item resting on top must weigh at most weight * (1 + tolerance)."""
+    return all(weights[q.item_id] <= weight * (1 + tolerance) for q, _ in above)
 
 
 def support_violations(placements: list[Placement], ratio: float = 0.7) -> list[Placement]:
@@ -61,11 +68,13 @@ def support_violations(placements: list[Placement], ratio: float = 0.7) -> list[
             if not support_ok(p, contacts_below(p, by_bin[p.bin_id]), ratio)]
 
 
-def weight_violations(items: list[Item3D], placements: list[Placement]) -> list[Placement]:
+def weight_violations(items: list[Item3D], placements: list[Placement],
+                      tolerance: float = 0.0) -> list[Placement]:
     by_bin = _by_bin(placements)
     weights = [it[3] for it in items]
     return [p for p in placements
-            if not weight_ok(weights[p.item_id], contacts_below(p, by_bin[p.bin_id]), weights)]
+            if not weight_ok(weights[p.item_id], contacts_below(p, by_bin[p.bin_id]), weights,
+                             tolerance)]
 
 
 def _by_bin(placements):

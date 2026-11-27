@@ -42,7 +42,8 @@ def validate(items, res, spec: AlgoSpec) -> None:
     if kw.get("support_ratio") is not None:
         assert not support_violations(res.placements, kw["support_ratio"]), "support violated"
     if kw.get("heavy_below"):
-        assert not weight_violations(items, res.placements), "heavy-below violated"
+        assert not weight_violations(items, res.placements, kw.get("weight_tolerance", 0.0)), \
+            "heavy-below violated"
 
 
 PROBLEM_3D = Problem(
@@ -80,6 +81,24 @@ def algorithms(ns: list[int]) -> dict[str, AlgoSpec]:
         extreme_point.pack, ns, isolate=False,
         kwargs={"sort": "weight", "allow_rotation": True, "support_ratio": sup,
                 "heavy_below": True})
+
+    # ---- Q&A follow-ups (added after the presentation) ----
+    # Q4: heaviest-first ALONE, no loading rules (is the saving the order or the rules?)
+    algos["ep_weight"] = AlgoSpec(extreme_point.pack, ns, isolate=False,
+                                  kwargs={"sort": "weight", "allow_rotation": True})
+    # Q3: the same two rules with the other sort orders, so the best of all four orders
+    # (a multi-start under the rules) can be compared with the heaviest-first result
+    for rule in ("height", "area"):
+        algos[f"ep_support_weight_{rule}"] = AlgoSpec(
+            extreme_point.pack, ns, isolate=False,
+            kwargs={"sort": rule, "allow_rotation": True, "support_ratio": sup,
+                    "heavy_below": True})
+    # Q1: relaxed heavy-below, the upper item may be up to (1 + t) times heavier
+    for t in cfg.C3_WEIGHT_TOLERANCES:
+        algos[f"ep_weight_support_weight_tol{round(t * 100)}"] = AlgoSpec(
+            extreme_point.pack, ns, isolate=False,
+            kwargs={"sort": "weight", "allow_rotation": True, "support_ratio": sup,
+                    "heavy_below": True, "weight_tolerance": t})
     return algos
 
 
@@ -93,12 +112,29 @@ def _single_rule(rule):
     return f
 
 
+def _with_rules(rules, **pack_kw):
+    def f(items, catalog):
+        return box_recommend.recommend(items, catalog, rules=rules, **pack_kw)
+    return f
+
+
 def run_orders() -> tuple[pd.DataFrame, dict]:
     """Box recommendation vs naive box choice on NUM_ORDERS fixed orders, plus the
     recommendation restricted to ONE sort rule (to measure what multi-start buys)."""
     methods = [("box_recommend", box_recommend.recommend, True),
                ("box_naive", box_recommend.naive_box, False)]
     methods += [(f"box_recommend_{r}", _single_rule(r), True) for r in extreme_point.SORT_RULES]
+    # Q2 follow-up: the recommendation with the loading rules switched on
+    sup = cfg.C3_SUPPORT_RATIO
+    rules3, rules4 = extreme_point.SORT_RULES, extreme_point.SORT_RULES + ("weight",)
+    loaded = {  # name: (function, support ratio, heavy-below)
+        "box_recommend_support": (_with_rules(rules3, support_ratio=sup), sup, False),
+        "box_recommend_support_weight": (
+            _with_rules(rules3, support_ratio=sup, heavy_below=True), sup, True),
+        "box_recommend_support_weight_wf": (
+            _with_rules(rules4, support_ratio=sup, heavy_below=True), sup, True),
+    }
+    methods += [(name, f, True) for name, (f, _, _) in loaded.items()]
     rows, kept = [], {}
     for oid in range(cfg.NUM_ORDERS):
         items = order_items(oid)
@@ -107,6 +143,11 @@ def run_orders() -> tuple[pd.DataFrame, dict]:
             res = f(items, cfg.BOX_CATALOG)
             dt = time.perf_counter() - t0
             validate_3d(items, cfg.BOX_CATALOG[res.extra["box"]], res.placements, rot)
+            if name in loaded:
+                _, ratio, heavy = loaded[name]
+                assert not support_violations(res.placements, ratio), name
+                if heavy:
+                    assert not weight_violations(items, res.placements), name
             kept[(oid, name)] = (items, res)
             rows.append({
                 "experiment": "C-box", "algorithm": name, "dist": "order", "n": len(items),

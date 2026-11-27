@@ -16,8 +16,9 @@ import pandas as pd
 
 from experiments import config as cfg
 from experiments.common import CSV_DIR, ROOT
-from experiments.summary import (b_table, box_table, c_table, exact_agreement, ffd_ratio_table,
-                                 gives_up_table, multistart_table)
+from experiments.summary import (TOLERANCE, b_table, best_ruled_table, box_table, c_table,
+                                 exact_agreement, ffd_ratio_table, gives_up_table,
+                                 loaded_box_table, multistart_table)
 from packing.viz.animate3d import ANIM_HEIGHT
 from packing.viz.animate_boxes import box_anim_height
 from packing.viz.view3d import figure_height
@@ -350,6 +351,9 @@ rules and rotation (a “multi-start”, explained below); take the first box th
 <li>Inspired by the idea behind CJ Logistics’ LoIS O’Pack; our items and catalog are synthetic, so our
 numbers are <em>not</em> comparable with theirs.</li>
 </ul>
+<p class="note"><strong>Measured without the loading rules</strong> (support, heavy-below).
+With the rules on, far fewer orders meet the {cfg.VOID_LIMIT:.0%} rule: see
+<a href="#followup-box">F1 in the Q&amp;A follow-ups</a>.</p>
 {figure(f"{FIG}/exp_c_void_hist_{MODE}.png", "Void ratio histogram",
         "<strong>How to read:</strong> how empty the chosen box(es) are for each of "
         f"{int(rec.orders)} orders; left of the dashed line meets the {cfg.VOID_LIMIT:.0%} rule.")}
@@ -395,6 +399,73 @@ orders and a larger one in none — it cannot, because it also tries that single
         "box size and void ratio.", height=TWO_ROWS)}
 </section>""")
 
+    # ------------------------------------------------------------ Q&A follow-ups
+    lb = loaded_box_table(c)
+    wf = extra_bins(c, ("ep_weight",))
+    br = best_ruled_table(c)
+    tol = extra_bins(c, tuple(TOLERANCE))
+    if lb is not None and br is not None and not wf.empty and not tol.empty:
+        lbi = lb.set_index("method")
+        pct_le = lambda m: lbi.loc[m, "share_void_le_50"]  # noqa: E731
+        bra = br[br.dist == "all"].iloc[0]
+        wfa = wf[wf.dist == "all"].iloc[0]
+        tola = tol[tol.dist == "all"].set_index("variant").increase_pct
+        sec.append(f"""
+<section id="followups">
+<h2>Q&amp;A follow-ups</h2>
+<p>Questions from the live Q&amp;A, answered with new runs on the same instances. The numbers
+in the sections above are unchanged.</p>
+
+<h3 id="followup-box">F1 · Box choice with the loading rules on</h3>
+<p>The box-choice results above (§5) were measured <strong>without</strong> the support and
+heavy-below rules. With the rules switched on, on the same {int(rec.orders)} orders, the share of
+orders within the {cfg.VOID_LIMIT:.0%} rule drops from {pct_le("box_recommend")} to
+{pct_le("box_recommend_support")} with support alone and to
+<strong>{pct_le("box_recommend_support_weight")}</strong> with both rules. Adding heaviest-first as a
+fourth starting order raises it to {pct_le("box_recommend_support_weight_wf")}. Every chosen
+packing was checked for rule violations (none). So the realistic figure for rule-abiding packing is
+the lower one.</p>
+{table(lb.drop(columns=["method"]), rename={"void_median": "median void",
+                                            "share_void_le_50": f"void ≤ {cfg.VOID_LIMIT:.0%}",
+                                            "share_split": "split into >1 box",
+                                            "tries_mean": "attempts per order",
+                                            "runtime_ms_median": "ms per order"})}
+
+<h3 id="followup-heaviest">F2 · Heaviest-first on its own</h3>
+<p>Without any loading rules, sorting by weight instead of volume <em>adds</em>
+{wfa.increase_pct:+.1f}% bins. Heaviest-first is not a better packing order in general; it only
+pays off when the heavy-below rule is on, where it lowered the extra bins from
+{cc_all['ep_support_weight']:.1f}% to {cc_all['ep_weight_support_weight']:.1f}% (§4).</p>
+{table(wf, label_col="variant", rename={"variant": "compared with EP sorted by volume",
+                                         "increase_pct": "extra bins %",
+                                         "share_needing_more_bins": "instances with more bins"})}
+
+<h3 id="followup-best">F3 · Can the remaining cost be reduced?</h3>
+<p>The true 3D optimum cannot be computed at these sizes, so we compare against what we can measure.
+Taking, for every instance, the best of all four sort orders under the same rules gives
+{bra["best of 4 vs EP %"]:+.1f}% bins over EP without rules, against
+{bra["heaviest-first vs EP %"]:+.1f}% for heaviest-first alone: trying more orders
+{"changes little" if abs(bra["best of 4 vs EP %"] - bra["heaviest-first vs EP %"]) < 1 else "helps"}.
+Against the volume lower bound L the rule-abiding packings are {bra["best of 4 vs L %"]:+.1f}% above,
+while EP without rules is already {bra["EP no rules vs L %"]:+.1f}% above L; since L ignores item
+shapes, the real gap to the optimum is smaller than these figures.</p>
+{table(br)}
+
+<h3 id="followup-tolerance">F4 · A softer heavy-below rule</h3>
+<p>Real load-bearing limits let a sturdy box carry a heavier one. Allowing the upper item to be up to
+1.5× or 2× heavier than the one below (heaviest-first, support 70%) gives
+{tola.get('ep_weight_support_weight_tol50', float('nan')):+.1f}% and
+{tola.get('ep_weight_support_weight_tol100', float('nan')):+.1f}% extra bins, against
+{tola.get('ep_weight_support_weight', float('nan')):+.1f}% for the strict rule.</p>
+{table(tol[tol.dist == "all"], label_col="variant",
+       rename={"variant": "rule", "increase_pct": "extra bins %",
+               "share_needing_more_bins": "instances with more bins"})}
+<p class="note">Code for these runs: <code>experiments/exp_c.py</code> (variants marked “Q&amp;A
+follow-ups”), <code>src/packing/threed/constraints.py</code> (tolerance) and
+<code>box_recommend.py</code> (rules passed to every attempt). Full tables per item shape:
+<a href="{REPO}/blob/main/results/summary.md#qa-follow-ups-added-after-the-presentation">summary.md</a>.</p>
+</section>""")
+
     # ------------------------------------------------------------ 6. method
     sec.append(f"""
 <section id="method">
@@ -423,7 +494,8 @@ produced by the code in the repository.</p>
 
     nav_links = "".join(f'<a href="#{i}">{t}</a>' for i, t in [
         ("exp-a", "Exact"), ("exp-b", "Greedy at scale"), ("exp-c", "3D"),
-        ("loading", "Loading rules"), ("boxes", "Box choice"), ("method", "Method")])
+        ("loading", "Loading rules"), ("boxes", "Box choice"), ("followups", "Q&A follow-ups"),
+        ("method", "Method")])
 
     return f"""<!doctype html>
 <html lang="en">

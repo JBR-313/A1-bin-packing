@@ -70,7 +70,10 @@ def _log(trace, b, box, rule, outcome, reason="", res: Result | None = None, fai
 
 
 def recommend(items: list[Item3D], catalog: list[Box],
-              rules: tuple[str, ...] = ep.SORT_RULES, trace: bool = False) -> Result:
+              rules: tuple[str, ...] = ep.SORT_RULES, trace: bool = False,
+              **pack_kw) -> Result:
+    """pack_kw (e.g. support_ratio, heavy_below, weight_tolerance) is passed to every
+    Extreme Point call, so the chosen box also obeys the loading rules (Q&A follow-up)."""
     total = sum(volume(it) for it in items)
     tries = 0
     log = [] if trace else None
@@ -85,7 +88,7 @@ def recommend(items: list[Item3D], catalog: list[Box],
         for rule in rules:
             tries += 1
             r = ep.pack(items, box, sort=rule, allow_rotation=True, max_bins=1,
-                        record_failure=trace)
+                        record_failure=trace, **pack_kw)
             if r.status == OK:
                 _log(log, b, box, rule, "ok", res=r)
                 return _finish(items, catalog, r, b, tries, method, log)
@@ -96,7 +99,7 @@ def recommend(items: list[Item3D], catalog: list[Box],
     best = None
     for rule in rules:
         tries += 1
-        r = ep.pack(items, catalog[big], sort=rule, allow_rotation=True)
+        r = ep.pack(items, catalog[big], sort=rule, allow_rotation=True, **pack_kw)
         if best is None or r.num_bins < best.num_bins:
             best, best_rule = r, rule
     _log(log, big, catalog[big], best_rule, "ok", "split over several boxes", res=best)

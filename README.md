@@ -121,6 +121,16 @@ All values live in `experiments/config.py`.
 - Orders: 200 orders of 3..15 items, item sides 3..25, mixed shapes.
 - Over-packing threshold: void ratio ≤ 50%.
 
+### Q&A follow-ups (added after the presentation)
+
+- Box recommendation with the loading rules switched on (support 70%, heavy-below), on the same
+  200 orders; the presented box-choice results were measured without them.
+- EP sorted heaviest-first without any loading rules; the same rules with height and base-area
+  sorting (best of four orders); and a softer heavy-below rule where the upper item may be up to
+  1.5x or 2x heavier (`weight_tolerance`).
+- Results: `results/summary.md`, section "Q&A follow-ups", and the website section
+  https://jbr-313.github.io/A1-bin-packing/#followups
+
 ### Simplifications (3D)
 
 - Extreme Point: candidate points are the 3 corners of each placed item plus their
