@@ -142,9 +142,12 @@ per distribution, FFD missed the optimum on {fca.loc["small", "share"]} of small
 {fca.loc["uniform", "share"]} of uniform and {fca.loc["large", "share"]} of large-item instances.
 The misses on small and uniform items happen when the slack is small (median
 {fca.loc["uniform", "median_slack_when_missed"]:g} for uniform misses vs {fca.loc["uniform", "median_slack_all"]:g}
-overall). Large items never fail: every item is bigger than a third of a bin, so a bin holds at
-most two items, and FFD is known to be optimal in that case. Experiment A’s “never on small items”
-was a small-sample effect.</p>
+overall). Large items never failed: every item is bigger than a third of a bin, so a bin holds at
+most two items and the problem becomes choosing which items to pair. FFD then pairs each item with
+the largest open item it fits with, which we expect to be optimal; we did not find a published
+statement of this, but there was no exception in any of the {int(fca.loc["large", "instances"]):,} random
+or 111 experiment-A large-item instances. Experiment A’s “never on small items” was a
+small-sample effect.</p>
 {table(fc, rename={"ffd_not_optimal": "FFD not optimal", "share": "share",
                    "median_slack_when_missed": "median slack (misses)",
                    "median_slack_all": "median slack (all)"})}""")

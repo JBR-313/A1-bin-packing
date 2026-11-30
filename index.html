@@ -301,9 +301,12 @@ per distribution, FFD missed the optimum on 0.48% of small-item,
 0.48% of uniform and 0.00% of large-item instances.
 The misses on small and uniform items happen when the slack is small (median
 9 for uniform misses vs 89
-overall). Large items never fail: every item is bigger than a third of a bin, so a bin holds at
-most two items, and FFD is known to be optimal in that case. Experiment A’s “never on small items”
-was a small-sample effect.</p>
+overall). Large items never failed: every item is bigger than a third of a bin, so a bin holds at
+most two items and the problem becomes choosing which items to pair. FFD then pairs each item with
+the largest open item it fits with, which we expect to be optimal; we did not find a published
+statement of this, but there was no exception in any of the 2,700 random
+or 111 experiment-A large-item instances. Experiment A’s “never on small items” was a
+small-sample effect.</p>
 <div class="tw"><table><thead><tr><th>dist</th><th>instances</th><th>FFD not optimal</th><th>share</th><th>median slack (misses)</th><th>median slack (all)</th></tr></thead><tbody><tr><td>uniform</td><td>2700</td><td>13</td><td>0.48%</td><td>9</td><td>89</td></tr><tr><td>small</td><td>2700</td><td>13</td><td>0.48%</td><td>1</td><td>44</td></tr><tr><td>large</td><td>2700</td><td>0</td><td>0.00%</td><td></td><td>159</td></tr></tbody></table></div>
 <h3 id="followup-bestfit">F7 · Extreme Point with Best Fit over bins</h3>
 <p>Our EP puts each item into the <em>first</em> open bin where it fits. With <em>Best Fit</em>, it
