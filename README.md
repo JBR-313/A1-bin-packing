@@ -130,6 +130,10 @@ All values live in `experiments/config.py`.
   1.5x or 2x heavier (`weight_tolerance`).
 - Rule check of 3D Naive: share of its items that break support / heavy-below on the same
   instances (`python -m experiments.naive_rules`, also run by `exp_c`).
+- When FFD misses the optimum: FFD vs exact DP on 2,700 more random instances per
+  distribution (`python -m experiments.ffd_check`).
+- Extreme Point with Best Fit over bins (`bin_choice="best"`) vs First Fit, with and without
+  loading rules (`python -m experiments.bin_choice`).
 - Results: `results/summary.md`, section "Q&A follow-ups", and the website section
   https://jbr-313.github.io/A1-bin-packing/#followups
 

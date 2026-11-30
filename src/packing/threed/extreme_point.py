@@ -120,8 +120,13 @@ class _Bin:
 def pack(items: list[Item3D], box: Box, sort: str = "volume", allow_rotation: bool = True,
          support_ratio: float | None = None, heavy_below: bool = False,
          max_bins: int | None = None, record_failure: bool = False,
-         weight_tolerance: float = 0.0) -> Result:
+         weight_tolerance: float = 0.0, bin_choice: str = "first") -> Result:
     """Pack all items. With max_bins set, return status "infeasible" if more are needed.
+
+    bin_choice: "first" (default) puts the item into the first open bin where it fits;
+    "best" checks every open bin and picks, among those where it fits, the one with the
+    least free volume left (Best Fit over bins; Q&A follow-up). Inside the chosen bin the
+    position rule is the same.
 
     record_failure=True (only matters when infeasible): the result also carries the items
     placed before the failure (`placements`, `order`) and the item that did not fit
@@ -132,16 +137,22 @@ def pack(items: list[Item3D], box: Box, sort: str = "volume", allow_rotation: bo
     weights = [it[3] for it in items]
     bins: list[_Bin] = []
     order = sort_order(items, sort)
+    if bin_choice not in ("first", "best"):
+        raise ValueError(f"unknown bin_choice {bin_choice}")
     for i in order:
         vol = volume(items[i])
+        chosen = None  # (bin, candidate placement)
         for b in bins:
             if b.free < vol:
                 continue
             cand = b.find(i, items[i], allow_rotation, support_ratio, heavy_below, weights,
                           weight_tolerance)
-            if cand:
-                b.place(cand)
-                break
+            if cand and (chosen is None or b.free < chosen[0].free):
+                chosen = (b, cand)  # "best": keep the fullest bin that fits
+                if bin_choice == "first":
+                    break
+        if chosen:
+            chosen[0].place(chosen[1])
         else:
             if max_bins is not None and len(bins) >= max_bins:
                 if not record_failure:

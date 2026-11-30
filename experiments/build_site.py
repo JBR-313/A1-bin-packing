@@ -18,7 +18,11 @@ from experiments import config as cfg
 from experiments.common import CSV_DIR, ROOT
 from experiments.summary import (TOLERANCE, b_table, best_ruled_table, box_table, c_table,
                                  exact_agreement, ffd_ratio_table, gives_up_table,
-                                 loaded_box_table, multistart_table, naive_rules_table)
+                                 loaded_box_table, multistart_table, naive_rules_table,
+                                 ffd_check_tables, bin_choice_table, bin_choice_decisions)
+from packing.generators import gen_1d
+from packing.oned import dp as dp1d
+from packing.oned import heuristics as heur
 from packing.viz.animate3d import ANIM_HEIGHT
 from packing.viz.animate_boxes import box_anim_height
 from packing.viz.view3d import figure_height
@@ -87,6 +91,79 @@ def one_or_list(values, unit="n = ") -> str:
     vals = sorted(set(values))
     return f"{unit}{vals[0]} in every distribution" if len(vals) == 1 else \
         ", ".join(f"{unit}{v}" for v in vals)
+
+
+def bin_why_html(mode: str) -> str:
+    dd = bin_choice_decisions(mode)
+    if not dd:
+        return ""
+    return (f"<p><strong>Why no difference?</strong> Without rules, items are placed largest first, so "
+            f"the bins opened earlier are also the fuller ones. Of {dd['items']:,} item placements, "
+            f"{dd['multi']:,} ({dd['multi'] / dd['items']:.1%}) had two or more open bins that could "
+            f"take the item, and in {dd['first_fullest']:,} of those ({dd['first_fullest'] / dd['multi']:.1%}) "
+            f"the first such bin was already the fullest — exactly the bin Best Fit would pick. The "
+            f"remaining choices changed the placement on {dd['instances'] - dd['same_placements']} of "
+            f"{dd['instances']} instances, but never the number of bins.</p>")
+
+
+def ffd_and_bins_html(a: pd.DataFrame, mode: str) -> str:
+    """F6 (FFD misses) and F7 (Best Fit over bins); empty string if the runs are missing."""
+    html_parts = []
+    fc = ffd_check_tables()
+    f = a[(a.algorithm == "ffd") & a.opt.notna()]
+    miss = f[f.num_bins > f.opt]
+    if fc is not None and len(miss):
+        r = miss.iloc[0]
+        sizes = gen_1d(int(r.n), cfg.C, r.dist, int(r.seed))
+        ff, op = heur.ffd(sizes, cfg.C), dp1d.solve(sizes, cfg.C)
+        def bins_rows(res):
+            bl = sorted(([sizes[i] for i in b] for b in res.bins), key=lambda b: -max(b))
+            return [(" + ".join(map(str, sorted(b, reverse=True))), sum(b)) for b in bl]
+        fr, orr = bins_rows(ff), bins_rows(op)
+        k = max(len(fr), len(orr))
+        pair = pd.DataFrame({
+            "FFD bin": [f"{x[0]} = {x[1]}" if i < len(fr) and (x := fr[i]) else "" for i in range(k)],
+            "optimal bin": [f"{x[0]} = {x[1]}" if i < len(orr) and (x := orr[i]) else "" for i in range(k)]})
+        tot = sum(sizes)
+        fca = fc.set_index("dist")
+        html_parts.append(f"""
+<h3 id="followup-ffd">F6 · When does FFD miss the optimum?</h3>
+<p>In experiment A, FFD missed the optimum on exactly one of the instances with a known optimum:
+{r.dist} items, n = {int(r.n)}. The sizes add up to {tot}, so the optimal {int(r.opt)} bins of
+capacity {cfg.C} leave only <strong>{int(r.opt) * cfg.C - tot} units of empty space in total</strong>,
+about one per bin. Only very specific combinations fill every bin that tightly. FFD takes the
+largest items first and gives each one the first bin with room, without looking ahead, so it
+leaves a few units here and there ({", ".join(str(cfg.C - x[1]) for x in fr[:-1] if cfg.C - x[1] > 0)}),
+together more than the {int(r.opt) * cfg.C - tot} available, and the last item needs an
+extra bin.</p>
+{table(pair)}
+<p>Is uniform special? Not really. On {int(fca.loc["uniform", "instances"]):,} more random instances
+per distribution, FFD missed the optimum on {fca.loc["small", "share"]} of small-item,
+{fca.loc["uniform", "share"]} of uniform and {fca.loc["large", "share"]} of large-item instances.
+The misses on small and uniform items happen when the slack is small (median
+{fca.loc["uniform", "median_slack_when_missed"]:g} for uniform misses vs {fca.loc["uniform", "median_slack_all"]:g}
+overall). Large items never fail: every item is bigger than a third of a bin, so a bin holds at
+most two items, and FFD is known to be optimal in that case. Experiment A’s “never on small items”
+was a small-sample effect.</p>
+{table(fc, rename={"ffd_not_optimal": "FFD not optimal", "share": "share",
+                   "median_slack_when_missed": "median slack (misses)",
+                   "median_slack_all": "median slack (all)"})}""")
+    bc = bin_choice_table(mode)
+    if bc is not None:
+        bca = bc[bc.dist == "all"].set_index("setting")
+        html_parts.append(f"""
+<h3 id="followup-bestfit">F7 · Extreme Point with Best Fit over bins</h3>
+<p>Our EP puts each item into the <em>first</em> open bin where it fits. With <em>Best Fit</em>, it
+checks every open bin and picks, among those where the item fits, the one with the least free
+volume. On the same 100 instances the total changes by {bca.loc["no_rules", "change_pct"]:+.1f}% without
+loading rules ({int(bca.loc["no_rules", "bins_first_fit"])} → {int(bca.loc["no_rules", "bins_best_fit"])} bins) and by
+{bca.loc["rules", "change_pct"]:+.1f}% with both rules ({int(bca.loc["rules", "bins_first_fit"])} →
+{int(bca.loc["rules", "bins_best_fit"])} bins). Not a single instance changed its bin count either
+way. Runtime barely changed (median {bca.loc["no_rules", "runtime_ratio_median"]:g}× without rules,
+{bca.loc["rules", "runtime_ratio_median"]:g}× with rules).</p>
+{bin_why_html(mode)}
+{table(bc)}""")
+    return "".join(html_parts)
 
 
 # ---------------------------------------------------------------- page
@@ -474,8 +551,10 @@ still needs {ep_rule_bins[0]} or {ep_rule_bins[1]} bins (volume or heaviest-firs
 {int(nra["naive_bins (no rules)"])} for Naive: about {fewer:.0f}% fewer, so EP keeps its advantage
 under the loading rules.</p>
 {table(nr)}
+{ffd_and_bins_html(a, MODE)}
 <p class="note">Code for these runs: <code>experiments/exp_c.py</code> (variants marked “Q&amp;A
-follow-ups”), <code>experiments/naive_rules.py</code> (F5), <code>src/packing/threed/constraints.py</code> (tolerance) and
+follow-ups”), <code>experiments/naive_rules.py</code> (F5),
+<code>experiments/ffd_check.py</code> (F6), <code>experiments/bin_choice.py</code> (F7), <code>src/packing/threed/constraints.py</code> (tolerance) and
 <code>box_recommend.py</code> (rules passed to every attempt). Full tables per item shape:
 <a href="{REPO}/blob/main/results/summary.md#qa-follow-ups-added-after-the-presentation">summary.md</a>.</p>
 </section>""")

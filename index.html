@@ -285,8 +285,40 @@ still needs 399 or 371 bins (volume or heaviest-first order) against
 968 for Naive: about 59% fewer, so EP keeps its advantage
 under the loading rules.</p>
 <div class="tw"><table><thead><tr><th>dist</th><th>instances</th><th>items</th><th>support_violation_share</th><th>heavy_below_violation_share</th><th>instances_with_violation</th><th>naive_bins (no rules)</th><th>ep_bins with rules (volume / heaviest-first)</th></tr></thead><tbody><tr><td>flat</td><td>25</td><td>4350</td><td>72.5%</td><td>20.4%</td><td>25</td><td>156</td><td>115 / 104</td></tr><tr><td>long</td><td>25</td><td>4350</td><td>49.8%</td><td>3.0%</td><td>25</td><td>192</td><td>52 / 44</td></tr><tr><td>mixed</td><td>25</td><td>4350</td><td>53.3%</td><td>7.4%</td><td>25</td><td>295</td><td>96 / 90</td></tr><tr><td>uniform</td><td>25</td><td>4350</td><td>46.7%</td><td>7.4%</td><td>25</td><td>325</td><td>136 / 133</td></tr><tr><td>all</td><td>100</td><td>17400</td><td>55.6%</td><td>9.5%</td><td>100</td><td>968</td><td>399 / 371</td></tr></tbody></table></div>
+
+<h3 id="followup-ffd">F6 · When does FFD miss the optimum?</h3>
+<p>In experiment A, FFD missed the optimum on exactly one of the instances with a known optimum:
+uniform items, n = 24. The sizes add up to 990, so the optimal 10 bins of
+capacity 100 leave only <strong>10 units of empty space in total</strong>,
+about one per bin. Only very specific combinations fill every bin that tightly. FFD takes the
+largest items first and gives each one the first bin with room, without looking ahead, so it
+leaves a few units here and there (5, 2, 2, 2, 4, 1),
+together more than the 10 available, and the last item needs an
+extra bin.</p>
+<div class="tw"><table><thead><tr><th>FFD bin</th><th>optimal bin</th></tr></thead><tbody><tr><td>95 = 95</td><td>95 = 95</td></tr><tr><td>93 + 7 = 100</td><td>93 + 7 = 100</td></tr><tr><td>92 + 8 = 100</td><td>92 + 8 = 100</td></tr><tr><td>80 + 18 = 98</td><td>80 + 16 = 96</td></tr><tr><td>69 + 31 = 100</td><td>69 + 31 = 100</td></tr><tr><td>66 + 34 = 100</td><td>66 + 34 = 100</td></tr><tr><td>60 + 38 = 98</td><td>60 + 22 + 18 = 100</td></tr><tr><td>58 + 22 + 18 = 98</td><td>58 + 18 + 12 + 12 = 100</td></tr><tr><td>51 + 45 = 96</td><td>51 + 43 + 6 = 100</td></tr><tr><td>43 + 16 + 16 + 12 + 12 = 99</td><td>45 + 38 + 16 = 99</td></tr><tr><td>6 = 6</td><td></td></tr></tbody></table></div>
+<p>Is uniform special? Not really. On 2,700 more random instances
+per distribution, FFD missed the optimum on 0.48% of small-item,
+0.48% of uniform and 0.00% of large-item instances.
+The misses on small and uniform items happen when the slack is small (median
+9 for uniform misses vs 89
+overall). Large items never fail: every item is bigger than a third of a bin, so a bin holds at
+most two items, and FFD is known to be optimal in that case. Experiment A’s “never on small items”
+was a small-sample effect.</p>
+<div class="tw"><table><thead><tr><th>dist</th><th>instances</th><th>FFD not optimal</th><th>share</th><th>median slack (misses)</th><th>median slack (all)</th></tr></thead><tbody><tr><td>uniform</td><td>2700</td><td>13</td><td>0.48%</td><td>9</td><td>89</td></tr><tr><td>small</td><td>2700</td><td>13</td><td>0.48%</td><td>1</td><td>44</td></tr><tr><td>large</td><td>2700</td><td>0</td><td>0.00%</td><td></td><td>159</td></tr></tbody></table></div>
+<h3 id="followup-bestfit">F7 · Extreme Point with Best Fit over bins</h3>
+<p>Our EP puts each item into the <em>first</em> open bin where it fits. With <em>Best Fit</em>, it
+checks every open bin and picks, among those where the item fits, the one with the least free
+volume. On the same 100 instances the total changes by +0.0% without
+loading rules (320 → 320 bins) and by
++0.0% with both rules (371 →
+371 bins). Not a single instance changed its bin count either
+way. Runtime barely changed (median 1.05× without rules,
+1.01× with rules).</p>
+<p><strong>Why no difference?</strong> Without rules, items are placed largest first, so the bins opened earlier are also the fuller ones. Of 17,400 item placements, 4,863 (27.9%) had two or more open bins that could take the item, and in 4,735 of those (97.4%) the first such bin was already the fullest — exactly the bin Best Fit would pick. The remaining choices changed the placement on 18 of 100 instances, but never the number of bins.</p>
+<div class="tw"><table><thead><tr><th>setting</th><th>dist</th><th>instances</th><th>bins_first_fit</th><th>bins_best_fit</th><th>change_pct</th><th>best_fewer</th><th>best_more</th><th>runtime_ratio_median</th></tr></thead><tbody><tr><td>no_rules</td><td>flat</td><td>25</td><td>86</td><td>86</td><td>0</td><td>0</td><td>0</td><td>1.03</td></tr><tr><td>no_rules</td><td>long</td><td>25</td><td>40</td><td>40</td><td>0</td><td>0</td><td>0</td><td>0.99</td></tr><tr><td>no_rules</td><td>mixed</td><td>25</td><td>78</td><td>78</td><td>0</td><td>0</td><td>0</td><td>1.08</td></tr><tr><td>no_rules</td><td>uniform</td><td>25</td><td>116</td><td>116</td><td>0</td><td>0</td><td>0</td><td>1.18</td></tr><tr><td>no_rules</td><td>all</td><td>100</td><td>320</td><td>320</td><td>0</td><td>0</td><td>0</td><td>1.05</td></tr><tr><td>rules</td><td>flat</td><td>25</td><td>104</td><td>104</td><td>0</td><td>0</td><td>0</td><td>1.01</td></tr><tr><td>rules</td><td>long</td><td>25</td><td>44</td><td>44</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>rules</td><td>mixed</td><td>25</td><td>90</td><td>90</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>rules</td><td>uniform</td><td>25</td><td>133</td><td>133</td><td>0</td><td>0</td><td>0</td><td>1.01</td></tr><tr><td>rules</td><td>all</td><td>100</td><td>371</td><td>371</td><td>0</td><td>0</td><td>0</td><td>1.01</td></tr></tbody></table></div>
 <p class="note">Code for these runs: <code>experiments/exp_c.py</code> (variants marked “Q&amp;A
-follow-ups”), <code>experiments/naive_rules.py</code> (F5), <code>src/packing/threed/constraints.py</code> (tolerance) and
+follow-ups”), <code>experiments/naive_rules.py</code> (F5),
+<code>experiments/ffd_check.py</code> (F6), <code>experiments/bin_choice.py</code> (F7), <code>src/packing/threed/constraints.py</code> (tolerance) and
 <code>box_recommend.py</code> (rules passed to every attempt). Full tables per item shape:
 <a href="https://github.com/JBR-313/A1-bin-packing/blob/main/results/summary.md#qa-follow-ups-added-after-the-presentation">summary.md</a>.</p>
 </section>
@@ -314,7 +346,7 @@ written with the help of Claude (Anthropic); the team reviewed everything, and e
 produced by the code in the repository.</p>
 </section>
 </div></main>
-<footer><div class="wrap">Generated 2026-11-27 from default-mode results ·
+<footer><div class="wrap">Generated 2026-11-30 from default-mode results ·
 <a href="https://github.com/JBR-313/A1-bin-packing/blob/main/results/summary.md">summary.md</a> · <a href="https://github.com/JBR-313/A1-bin-packing">source</a></div></footer>
 </body>
 </html>

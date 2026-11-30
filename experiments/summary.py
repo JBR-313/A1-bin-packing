@@ -323,6 +323,54 @@ def naive_rules_table(df: pd.DataFrame, mode: str) -> pd.DataFrame | None:
     return pd.DataFrame(rows)
 
 
+def ffd_check_tables():
+    """F6: FFD vs exact DP on many random instances; the one experiment-A miss in detail."""
+    p = CSV_DIR / "ffd_check.csv"
+    if not p.exists():
+        return None
+    f = pd.read_csv(p)
+    f["miss"] = f.ffd > f.opt
+    t = f.groupby("dist", sort=False).agg(
+        instances=("miss", "size"), ffd_not_optimal=("miss", "sum"),
+        share=("miss", lambda s: f"{s.mean():.2%}"),
+        median_slack_when_missed=("slack", lambda s: s[f.loc[s.index, "miss"]].median()),
+        median_slack_all=("slack", "median")).reset_index()
+    return t
+
+
+def bin_choice_table(mode: str):
+    """F7: EP with First Fit vs Best Fit over bins, same 100 instances."""
+    p = CSV_DIR / f"exp_c_bin_choice_{mode}.csv"
+    if not p.exists():
+        return None
+    b = pd.read_csv(p)
+    w = b.pivot_table(index=["dist", "n", "seed", "setting"], columns="bin_choice",
+                      values=["bins", "runtime_s"])
+    rows = []
+    for setting in ("no_rules", "rules"):
+        g = w.xs(setting, level="setting")
+        for dist, h in list(g.groupby(level="dist")) + [("all", g)]:
+            ff, bf = h[("bins", "first")], h[("bins", "best")]
+            rows.append({"setting": setting, "dist": dist, "instances": len(h),
+                         "bins_first_fit": int(ff.sum()), "bins_best_fit": int(bf.sum()),
+                         "change_pct": round(100 * (bf.sum() / ff.sum() - 1), 1),
+                         "best_fewer": int((bf < ff).sum()), "best_more": int((bf > ff).sum()),
+                         "runtime_ratio_median": round((h[("runtime_s", "best")]
+                                                        / h[("runtime_s", "first")]).median(), 2)})
+    return pd.DataFrame(rows)
+
+
+def bin_choice_decisions(mode: str) -> dict | None:
+    p = CSV_DIR / f"exp_c_bin_choice_decisions_{mode}.csv"
+    if not p.exists():
+        return None
+    d = pd.read_csv(p)
+    return {"instances": len(d), "items": int(d["items"].sum()),
+            "multi": int(d.decisions_with_2plus_bins.sum()),
+            "first_fullest": int(d.first_bin_was_fullest.sum()),
+            "same_placements": int(d.same_placements.sum())}
+
+
 def followup_lines(df: pd.DataFrame, mode: str = "default") -> list[str]:
     out = []
     lb = loaded_box_table(df)
@@ -330,6 +378,8 @@ def followup_lines(df: pd.DataFrame, mode: str = "default") -> list[str]:
     br = best_ruled_table(df)
     tol = extra_bins(df, tuple(TOLERANCE))
     nr = naive_rules_table(df, mode)
+    fc = ffd_check_tables()
+    bc = bin_choice_table(mode)
     if lb is None and wf.empty and br is None and tol.empty and nr is None:
         return out
     out += ["## Q&A follow-ups (added after the presentation)", "",
@@ -358,6 +408,25 @@ def followup_lines(df: pd.DataFrame, mode: str = "default") -> list[str]:
                 "Naive runs without rules. Share of items in its packings that break support 70% "
                 "or heavy-below, on the same instances, next to the bins EP needs while obeying "
                 "both rules.", "", table(nr), ""]
+    if fc is not None:
+        out += ["### F6. When does FFD miss the optimum?", "",
+                "FFD vs the exact DP on 300 random instances per n = 6..14 and distribution "
+                "(seeds 10000+, disjoint from experiment A). slack = OPT x C - total size, the "
+                "empty space an optimal packing must leave.", "", table(fc), ""]
+    if bc is not None:
+        out += ["### F7. Extreme Point with Best Fit over bins", "",
+                "Same 100 instances. First Fit = first open bin where the item fits (used "
+                "everywhere else); Best Fit = fitting bin with the least free volume. "
+                "rules = heaviest first + support 70% + heavy-below. best_fewer / best_more = "
+                "instances where Best Fit used fewer / more bins.", "", table(bc), ""]
+        dd = bin_choice_decisions(mode)
+        if dd:
+            out += [f"Why no difference (First Fit replay, no rules): of {dd['items']:,} item "
+                    f"placements, {dd['multi']:,} ({dd['multi'] / dd['items']:.1%}) had two or more "
+                    f"open bins that could take the item; in {dd['first_fullest']:,} of those "
+                    f"({dd['first_fullest'] / dd['multi']:.1%}) the first such bin was already the "
+                    f"fullest, so Best Fit picks the same bin. Placements are identical on "
+                    f"{dd['same_placements']} of {dd['instances']} instances.", ""]
     return out
 
 

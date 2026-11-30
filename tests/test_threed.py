@@ -483,3 +483,19 @@ def test_naive_rule_violation_count_hand_example():
     items = [(10, 10, 5, 1), (2, 2, 2, 1), (10, 10, 3, 1)]
     c = count_violations(items, box, 0.7)
     assert c == {"items": 3, "bins": 1, "support_violations": 1, "weight_violations": 0}
+
+
+def test_ep_best_fit_bin_choice_hand_example():
+    # bin 0 gets a 4-high slab, bin 1 an 8-high slab (4 + 8 > 10). A 2-high slab fits both:
+    # First Fit puts it in bin 0 (first, emptier), Best Fit in bin 1 (least free volume).
+    box = (10, 10, 10)
+    items = [(10, 10, 4, 1), (10, 10, 8, 1), (10, 10, 2, 1)]
+    kw = dict(sort="arrival", allow_rotation=False)
+    first = ep.pack(items, box, bin_choice="first", **kw)
+    best = ep.pack(items, box, bin_choice="best", **kw)
+    assert first.placements[2].bin_id == 0 and best.placements[2].bin_id == 1
+    for r in (first, best):
+        validate_3d(items, box, r.placements, allow_rotation=False)
+        assert r.num_bins == 2
+    with pytest.raises(ValueError):
+        ep.pack(items, box, bin_choice="worst")

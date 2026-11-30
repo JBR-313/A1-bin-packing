@@ -1,6 +1,6 @@
 # Results summary (auto-generated — do not edit by hand)
 
-Generated 2026-11-27 by `python -m experiments.summary`.
+Generated 2026-11-30 by `python -m experiments.summary`.
 
 ## Experiment A — exact vs greedy (`default` mode)
 
@@ -564,3 +564,32 @@ Naive runs without rules. Share of items in its packings that break support 70% 
 | mixed | 25 | 4350 | 53.3% | 7.4% | 25 | 295 | 96 / 90 |
 | uniform | 25 | 4350 | 46.7% | 7.4% | 25 | 325 | 136 / 133 |
 | all | 100 | 17400 | 55.6% | 9.5% | 100 | 968 | 399 / 371 |
+
+### F6. When does FFD miss the optimum?
+
+FFD vs the exact DP on 300 random instances per n = 6..14 and distribution (seeds 10000+, disjoint from experiment A). slack = OPT x C - total size, the empty space an optimal packing must leave.
+
+| dist | instances | ffd_not_optimal | share | median_slack_when_missed | median_slack_all |
+|---|---|---|---|---|---|
+| uniform | 2700 | 13 | 0.48% | 9 | 89 |
+| small | 2700 | 13 | 0.48% | 1 | 44 |
+| large | 2700 | 0 | 0.00% |  | 159 |
+
+### F7. Extreme Point with Best Fit over bins
+
+Same 100 instances. First Fit = first open bin where the item fits (used everywhere else); Best Fit = fitting bin with the least free volume. rules = heaviest first + support 70% + heavy-below. best_fewer / best_more = instances where Best Fit used fewer / more bins.
+
+| setting | dist | instances | bins_first_fit | bins_best_fit | change_pct | best_fewer | best_more | runtime_ratio_median |
+|---|---|---|---|---|---|---|---|---|
+| no_rules | flat | 25 | 86 | 86 | 0 | 0 | 0 | 1.03 |
+| no_rules | long | 25 | 40 | 40 | 0 | 0 | 0 | 0.99 |
+| no_rules | mixed | 25 | 78 | 78 | 0 | 0 | 0 | 1.08 |
+| no_rules | uniform | 25 | 116 | 116 | 0 | 0 | 0 | 1.18 |
+| no_rules | all | 100 | 320 | 320 | 0 | 0 | 0 | 1.05 |
+| rules | flat | 25 | 104 | 104 | 0 | 0 | 0 | 1.01 |
+| rules | long | 25 | 44 | 44 | 0 | 0 | 0 | 1 |
+| rules | mixed | 25 | 90 | 90 | 0 | 0 | 0 | 1 |
+| rules | uniform | 25 | 133 | 133 | 0 | 0 | 0 | 1.01 |
+| rules | all | 100 | 371 | 371 | 0 | 0 | 0 | 1.01 |
+
+Why no difference (First Fit replay, no rules): of 17,400 item placements, 4,863 (27.9%) had two or more open bins that could take the item; in 4,735 of those (97.4%) the first such bin was already the fullest, so Best Fit picks the same bin. Placements are identical on 82 of 100 instances.
